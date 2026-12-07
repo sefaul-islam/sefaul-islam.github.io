@@ -1922,6 +1922,7 @@ input:focus-visible {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1100 / 1555;
   background: #ffffff;
 }
 

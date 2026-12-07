@@ -270,7 +270,7 @@ async function main() {
     // Confirm entry -> doorway -> arrival
     await page.keyboard.press('Enter')
     await page.waitForFunction(() => window.__OBSIDIAN_BENCH__.getExperiencePhase() === 'ROOM_EXPLORATION', null, {
-      timeout: 15000,
+      timeout: 25000,
     })
     await page.waitForTimeout(450)
 
@@ -284,7 +284,8 @@ async function main() {
 
     // Focus MacBook -> verify uncluttered desktop, 7 dock apps, hover does NOT switch, click DOES switch
     await page.evaluate(() => window.__OBSIDIAN_BENCH__.focusDevice('macbook', 'click'))
-    await page.waitForTimeout(1000)
+    await page.waitForSelector('[data-testid="dock-about-macbook"]', { timeout: 15000 })
+    await page.waitForTimeout(500)
 
     const sefaCheck = await page.evaluate(() => {
       const st = window.__OBSIDIAN_BENCH__.getState()

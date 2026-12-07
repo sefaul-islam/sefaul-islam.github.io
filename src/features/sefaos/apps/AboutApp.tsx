@@ -180,7 +180,8 @@ export default function AboutApp({ defaultShowResume = false }: { defaultShowRes
                   src={previewImgHref}
                   alt="Muhammad Sefaul Islam — Résumé (Page 1)"
                   className="tahoe-resume-preview-img"
-                  loading="lazy"
+                  width={1100}
+                  height={1555}
                   decoding="async"
                 />
               </a>

@@ -154,6 +154,14 @@ export function PerformanceMonitor() {
       rendererStr = 'WebGL Renderer Unavailable'
     }
     updatePerf({ gpuRenderer: rendererStr })
+
+    // Step down to Low quality (disables heavy real-time shadow passes while retaining Cycles KTX2 lightmaps)
+    // automatically when running on CPU software WebGL rasterizers so transitions stay responsive.
+    const isSoftwareRenderer = /(swiftshader|llvmpipe|software|basic render driver|mesa offscreen)/i.test(rendererStr)
+    const st = useLabStore.getState()
+    if (isSoftwareRenderer && st.autoQuality && st.quality !== 'low') {
+      st.setQuality('low', false)
+    }
   }, [gl, updatePerf])
 
   useEffect(() => {

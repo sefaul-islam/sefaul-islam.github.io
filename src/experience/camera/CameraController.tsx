@@ -18,6 +18,10 @@ const DRAG_SENSITIVITY_TOUCH = 0.0046
 const WHEEL_YAW_SENSITIVITY = 0.0028
 const WHEEL_DOLLY_SENSITIVITY = 0.0014
 
+// Keep GSAP timelines wall-clock synchronized so slow/software WebGL renderers
+// (where individual frames can exceed 500ms) never clamp ticks to 33ms and stall transitions.
+gsap.ticker.lagSmoothing(0)
+
 /**
  * Adapt vertical FOV smoothly on narrow / mobile portrait viewports so wide hero
  * subjects (workstation, gallery wall, bookshelf, focused displays) stay cleanly framed
