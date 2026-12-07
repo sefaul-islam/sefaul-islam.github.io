@@ -61,6 +61,10 @@ function resolveChromeExecutable() {
   if (process.env.PLAYWRIGHT_CHROME_PATH && fs.existsSync(process.env.PLAYWRIGHT_CHROME_PATH)) {
     return process.env.PLAYWRIGHT_CHROME_PATH
   }
+  // On GitHub Actions, prefer the exact Chromium binary installed by `playwright-core install chromium`
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    return undefined
+  }
   const candidates = ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
   for (const c of candidates) {
     if (fs.existsSync(c)) return c
@@ -181,8 +185,13 @@ async function main() {
   const consoleErrors = []
   const pageErrors = []
   const failedRequests = []
+  const loadTimeoutMs = isCI ? 90000 : 45000
+  const tStart = Date.now()
+  const logStage = (msg) => console.log(`[smoke +${((Date.now() - tStart) / 1000).toFixed(1)}s] ${msg}`)
+  let activePage = null
 
   const attachNetworkAndErrorHooks = (page, label, trackedUrls) => {
+    activePage = page
     page.on('console', (m) => {
       if (m.type() === 'error') consoleErrors.push(`[${label}] ${m.text()}`)
     })
@@ -201,6 +210,7 @@ async function main() {
     // -------------------------------------------------------------------------
     // 1. Zero-WebGL Lightweight Mode (`#/resume` + `#/projects` + Back/Forward + 404.html)
     // -------------------------------------------------------------------------
+    logStage('1/4 Testing zero-WebGL Lightweight Mode & routing...')
     const liteCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
     const litePage = await liteCtx.newPage()
     const liteRequests = []
@@ -251,10 +261,12 @@ async function main() {
       redirectHash,
     }
     await liteCtx.close()
+    logStage(`1/4 Lightweight Mode done (pass=${checks.lightweightZeroWebGLAndRouting.pass})`)
 
     // -------------------------------------------------------------------------
-    // 2. Full 3D Production Flow + Network Audit + Reduced Motion + SefaOS + Click Switching
+    // 2. Full 3D Production Flow + Network Audit + SefaOS + Scrolling
     // -------------------------------------------------------------------------
+    logStage('2/4 Testing full 3D laboratory boot, doorway entrance & SefaOS...')
     const mainCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
     const page = await mainCtx.newPage()
     const mainRequests = []
@@ -262,9 +274,9 @@ async function main() {
 
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' })
     await page.waitForSelector('[data-testid="terminal-boot-overlay"]', { timeout: 20000 })
-    await page.waitForSelector('[data-testid="enter-laboratory-btn"]', { timeout: 45000 })
+    await page.waitForSelector('[data-testid="enter-laboratory-btn"]', { timeout: loadTimeoutMs })
     await page.waitForFunction(() => window.__OBSIDIAN_BENCH__?.getState().allModulesLoaded === true, null, {
-      timeout: 45000,
+      timeout: loadTimeoutMs,
     })
 
     // Confirm entry -> doorway -> arrival
@@ -352,10 +364,14 @@ async function main() {
       audioStatus: oggOrMp3Resp?.status ?? null,
       renderer: afterEntry.gl.gpuRenderer,
     }
+    // Close first WebGL context BEFORE opening subsequent WebGL contexts so 2-vCPU CI runners never contend on SwiftShader
+    await mainCtx.close()
+    logStage(`2/4 Full 3D & SefaOS done (pass=${checks.full3DProductionAndNetwork.pass})`)
 
     // -------------------------------------------------------------------------
-    // 3. Reduced Motion + Mobile Responsive + Missing Asset Recovery
+    // 3. Reduced Motion + Mobile Responsive
     // -------------------------------------------------------------------------
+    logStage('3/4 Testing reduced-motion + mobile viewport (390x844)...')
     const rmCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
@@ -365,10 +381,10 @@ async function main() {
     const rmPage = await rmCtx.newPage()
     attachNetworkAndErrorHooks(rmPage, 'reduced-mobile')
     await rmPage.goto(baseUrl, { waitUntil: 'domcontentloaded' })
-    await rmPage.waitForSelector('[data-testid="enter-laboratory-btn"]', { timeout: 45000 })
+    await rmPage.waitForSelector('[data-testid="enter-laboratory-btn"]', { timeout: loadTimeoutMs })
     await rmPage.tap('[data-testid="enter-laboratory-btn"]')
     await rmPage.waitForFunction(() => window.__OBSIDIAN_BENCH__.getExperiencePhase() === 'ROOM_EXPLORATION', null, {
-      timeout: 15000,
+      timeout: 25000,
     })
     const rmState = await rmPage.evaluate(() => ({
       reducedMotion: window.__OBSIDIAN_BENCH__.getState().reducedMotion,
@@ -380,19 +396,51 @@ async function main() {
       ...rmState,
     }
     await rmCtx.close()
+    logStage(`3/4 Reduced-motion mobile done (pass=${checks.reducedMotionAndMobile.pass})`)
 
-    // Missing asset failure recovery
-    const errPage = await mainCtx.newPage()
+    // -------------------------------------------------------------------------
+    // 4. Missing Asset Failure Recovery (`?failModule=workstation`)
+    // -------------------------------------------------------------------------
+    logStage('4/4 Testing missing-asset error & retry recovery...')
+    const errCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    const errPage = await errCtx.newPage()
     attachNetworkAndErrorHooks(errPage, 'fail-retry')
     await errPage.goto(`${baseUrl}?failModule=workstation`, { waitUntil: 'domcontentloaded' })
-    await errPage.waitForSelector('[data-testid="terminal-error-box"]', { timeout: 25000 })
+    await errPage.waitForSelector('[data-testid="terminal-error-box"]', { timeout: 30000 })
     await errPage.click('[data-testid="terminal-retry-btn"]')
-    await errPage.waitForSelector('[data-testid="enter-laboratory-btn"]', { timeout: 45000 })
+    await errPage.waitForSelector('[data-testid="enter-laboratory-btn"]', { timeout: loadTimeoutMs })
     checks.missingAssetRecovery = {
       pass: (await errPage.evaluate(() => window.__OBSIDIAN_BENCH__.getExperiencePhase())) === 'READY_TO_ENTER',
     }
-    await errPage.close()
-    await mainCtx.close()
+    await errCtx.close()
+    logStage(`4/4 Missing-asset retry done (pass=${checks.missingAssetRecovery.pass})`)
+  } catch (err) {
+    // Print live page state & collected errors on timeout/crash so CI logs always show the exact cause
+    let diag = null
+    if (activePage && !activePage.isClosed()) {
+      diag = await activePage
+        .evaluate(() => {
+          const st = window.__OBSIDIAN_BENCH__?.getState?.()
+          return {
+            url: window.location.href,
+            phase: st?.experiencePhase ?? null,
+            p0Loaded: st?.p0Loaded ?? null,
+            allModulesLoaded: st?.allModulesLoaded ?? null,
+            webglUnavailable: st?.webglUnavailable ?? null,
+            webglErrorMessage: st?.webglErrorMessage ?? null,
+            quality: st?.quality ?? null,
+            gpuRenderer: st?.perf?.gpuRenderer ?? null,
+            modules: st?.moduleStates
+              ? Object.fromEntries(Object.entries(st.moduleStates).map(([k, v]) => [k, v.status]))
+              : null,
+            hasEnterBtn: Boolean(document.querySelector('[data-testid="enter-laboratory-btn"]')),
+            hasAccessible: Boolean(document.querySelector('[data-testid="accessible-portfolio"]')),
+          }
+        })
+        .catch(() => null)
+    }
+    console.error('\n[smoke] Failure Diagnostics:', JSON.stringify({ diag, consoleErrors, pageErrors, failedRequests }, null, 2))
+    throw err
   } finally {
     await browser.close()
     server.close()

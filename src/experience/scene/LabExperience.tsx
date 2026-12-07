@@ -580,8 +580,11 @@ export function LabExperience() {
       archLedMatsRef.current.soft.emissiveIntensity = pCfg.architecturalEmissive.Mat_Arch_WarmLEDSoft
     }
 
-    // Pre-compile WebGL shaders once after all modules & initial preset maps bind to avoid cold-frame hitches on NVIDIA
-    if (!shadersCompiledRef.current && useLabStore.getState().allModulesLoaded && cached.hLM && cached.wLM) {
+    // Pre-compile WebGL shaders once on hardware GPUs after all modules & initial preset maps bind
+    // (skip eager whole-scene compile on CPU software rasterizers to avoid multi-second boot stalls).
+    const gpuStr = useLabStore.getState().perf.gpuRenderer
+    const isSoftwareGpu = /(swiftshader|llvmpipe|software|basic render driver|mesa offscreen)/i.test(gpuStr)
+    if (!shadersCompiledRef.current && !isSoftwareGpu && useLabStore.getState().allModulesLoaded && cached.hLM && cached.wLM) {
       shadersCompiledRef.current = true
       try {
         gl.compile(scene, camera)
