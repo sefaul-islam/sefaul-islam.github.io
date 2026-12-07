@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "disclaimer": "These engineering notes are concise educational study summaries connected to the five featured physical volumes on the laboratory bookshelf — not claims of published books or external reading lists.",
+  "topics": [
+    {
+      "bookIndex": 1,
+      "id": "backend-engineering",
+      "spineLabel": "Backend Engineering",
+      "title": "Backend Engineering & Service Boundaries",
+      "subtitle": "Schema Ownership, API Gateways & Authentication",
+      "relatedProjects": ["quickmunch", "socialstream"],
+      "notes": [
+        {
+          "heading": "Schema Migrations with Hibernate Validate",
+          "body": "Pairing versioned Flyway SQL scripts (V1__init.sql) with spring.jpa.hibernate.ddl-auto: validate catches entity/schema drift at startup instead of silently mutating production tables. QuickMunch enforces this pattern across user_service, restaurant_service, and order_service."
+        },
+        {
+          "heading": "Authentication vs. Authorization at Service Boundaries",
+          "body": "Authentication proves identity (OIDC PKCE JWT issued by Keycloak); authorization enforces permissions (ROLE_ADMIN, ROLE_RESTAURANT_OWNER, ownership checks inside RestaurantService). Keeping tokens in browser memory and separating public issuer URIs from cluster-internal JWKS cuts latency without weakening validation."
+        }
+      ]
+    },
+    {
+      "bookIndex": 2,
+      "id": "distributed-systems",
+      "spineLabel": "Distributed Systems",
+      "title": "Distributed Systems & Reliable Messaging",
+      "subtitle": "Transactional Outbox, Eventual Consistency & Idempotency",
+      "relatedProjects": ["quickmunch"],
+      "notes": [
+        {
+          "heading": "Why Dual Writes Break Consistency",
+          "body": "Updating PostgreSQL and publishing directly to RabbitMQ are two separate network resources without a shared atomic transaction. If the broker is unreachable or the process crashes between the DB commit and broker publish, downstream services silently miss the state change."
+        },
+        {
+          "heading": "Transactional Outbox & At-Least-Once Delivery",
+          "body": "Writing an outbox_events row inside the same local DB transaction (Propagation.MANDATORY in QuickMunch's OutboxEventService) guarantees atomicity with the business write. A post-commit listener and scheduled relay retry publication until RabbitMQ acknowledges — providing at-least-once delivery, meaning consumers must still design for duplicate events (e.g., via messageId inbox deduplication)."
+        },
+        {
+          "heading": "Eventual Consistency & Cache Invalidation",
+          "body": "Read caches (Redis TTLs + @CacheEvict) dramatically cut relational DB load for read-heavy catalogs like menus, while introducing short consistency windows if writes fail to evict or span multiple keys."
+        }
+      ]
+    },
+    {
+      "bookIndex": 3,
+      "id": "linux-containers",
+      "spineLabel": "Linux & Containers",
+      "title": "Linux Internals & Lean Containers",
+      "subtitle": "Namespaces, cgroups & Multi-Stage jlink Docker Images",
+      "relatedProjects": ["quickmunch", "devconnect-pro", "socialstream"],
+      "notes": [
+        {
+          "heading": "Docker Namespaces & cgroups",
+          "body": "Containers are regular Linux processes isolated by kernel namespaces (PID, NET, MNT, UTS, IPC, USER) and bounded by cgroups for CPU and memory limits — which is why JVM flags like container-aware memory ergonomics and non-root container users matter in k3s."
+        },
+        {
+          "heading": "Multi-Stage jlink JVM Builds",
+          "body": "Instead of shipping a full JDK + Maven toolchain into production pods, QuickMunch uses multi-stage Alpine 3.21 Dockerfiles with jlink custom JREs and layered JAR extraction so images stay compact and fast to pull during Argo CD rollouts."
+        }
+      ]
+    },
+    {
+      "bookIndex": 4,
+      "id": "cloud-gitops",
+      "spineLabel": "Cloud & GitOps",
+      "title": "Cloud Infrastructure, Kubernetes & GitOps",
+      "subtitle": "Terraform Lifecycle, Reconciliation Loops & Secretless CI",
+      "relatedProjects": ["quickmunch", "devconnect-pro"],
+      "notes": [
+        {
+          "heading": "Terraform State & Blast-Radius Separation",
+          "body": "Terraform manages long-lived AWS primitives (VPC, RDS, S3, CloudFront, IAM/OIDC, SSM skeletons) using remote encrypted state and lockfiles, while GitOps manages fast-moving Kubernetes workloads so routine code merges never run terraform apply."
+        },
+        {
+          "heading": "Kubernetes Reconciliation & Argo CD Sync Waves",
+          "body": "GitOps replaces imperative push-based kubectl scripts with a pull controller (Argo CD) continuously reconciling cluster state toward Git. Ordered Sync Waves (-3 platform → -2 secrets → -1 data services → 0 apps) ensure External Secrets and databases exist before backend pods start."
+        },
+        {
+          "heading": "Observability & Containerd Paths on k3s",
+          "body": "Production monitoring separates app metrics (/prometheus), worker queue metrics (:9100/metrics), and centralized logs (Grafana Alloy → Loki), while adjusting cAdvisor mounts to /var/lib/containerd on k3s."
+        }
+      ]
+    },
+    {
+      "bookIndex": 5,
+      "id": "ai-research-notes",
+      "spineLabel": "AI & Research",
+      "title": "Applied ML & Numerical Fidelity in SLMs",
+      "subtitle": "Matrix Factorization, Quantization & Evaluation Rigor",
+      "relatedProjects": ["socialstream"],
+      "notes": [
+        {
+          "heading": "TruncatedSVD Collaborative Filtering & Cold Start",
+          "body": "Factorizing a sparse user-item interaction matrix into low-rank latent embeddings (50 components in SocialStream) surfaces implicit preferences efficiently, but always requires an explicit popularity fallback for new users and sparse items."
+        },
+        {
+          "heading": "Evaluating Numerical Hallucinations Honestly",
+          "body": "In financial NLP, standard text metrics (BLEU/ROUGE) can miss a single flipped digit or thousand-vs-million scale error. Rigorous evaluation separates exact extraction, arithmetic precision, quantization sensitivity, and cautious statistical checks like Benford's Law only on valid multi-scale financial quantities."
+        }
+      ]
+    }
+  ]
+}

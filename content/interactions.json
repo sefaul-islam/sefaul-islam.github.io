@@ -1,0 +1,939 @@
+{
+  "schemaVersion": "1.0.0",
+  "raycastStrategy": "invisible_simplified_box_bounds",
+  "totalInteractions": 14,
+  "readyCount": 13,
+  "deferredCount": 1,
+  "interactions": [
+    {
+      "id": "entrance_door",
+      "label": "Laboratory Entrance Door",
+      "zone": "Architecture",
+      "module": "architecture",
+      "rootObject": "Entrance_Root",
+      "pivotObject": "Entrance_DoorHinge",
+      "targetObjects": [
+        "Entrance_Door",
+        "Entrance_Handle"
+      ],
+      "interactionBounds": {
+        "center": [
+          1.51,
+          1.092,
+          3.862
+        ],
+        "size": [
+          0.928,
+          2.272,
+          0.144
+        ],
+        "blenderCenter": [
+          1.51,
+          -3.862,
+          1.092
+        ],
+        "blenderSize": [
+          0.928,
+          0.144,
+          2.272
+        ]
+      },
+      "cameraState": "entranceArrived",
+      "animationType": "glb_clip",
+      "animationClip": "EntranceDoor_Open",
+      "initialState": "closed",
+      "activeState": "open",
+      "resetBehavior": "reverse_to_closed",
+      "portfolioContent": "Skippable laboratory arrival threshold and room orientation",
+      "keyboardShortcut": "E",
+      "accessibilityLabel": "Toggle laboratory entrance door or replay arrival sequence",
+      "status": "ready"
+    },
+    {
+      "id": "macbook_pro",
+      "label": "16-inch Space Black MacBook Pro",
+      "zone": "Workstation",
+      "module": "workstation",
+      "rootObject": "MacBook_Root",
+      "pivotObject": "MacBook_Hinge",
+      "targetObjects": [
+        "MacBook_Lid",
+        "MacBook_Screen",
+        "MacBook_Body"
+      ],
+      "interactionBounds": {
+        "center": [
+          -0.0,
+          0.8624,
+          0.1598
+        ],
+        "size": [
+          0.4159,
+          0.3047,
+          0.3834
+        ],
+        "blenderCenter": [
+          -0.0,
+          -0.1598,
+          0.8624
+        ],
+        "blenderSize": [
+          0.4159,
+          0.3834,
+          0.3047
+        ]
+      },
+      "cameraState": "macbook",
+      "animationType": "hybrid",
+      "animationClip": "MacBookLid_Close",
+      "proceduralEffect": "screenSleepWakeFade",
+      "initialState": "open_awake",
+      "activeState": "focused_or_closed",
+      "resetBehavior": "open_and_wake",
+      "portfolioContent": "SefaOS primary navigation hub: About, Projects, Terminal, Resume, Contact",
+      "keyboardShortcut": "2",
+      "accessibilityLabel": "Focus MacBook Pro SefaOS display or toggle laptop lid",
+      "status": "ready"
+    },
+    {
+      "id": "studio_display",
+      "label": "27-inch Apple Studio Display",
+      "zone": "Workstation",
+      "module": "workstation",
+      "rootObject": "StudioDisplay_Root",
+      "pivotObject": "StudioDisplay_Root",
+      "targetObjects": [
+        "StudioDisplay_Body",
+        "StudioDisplay_Screen"
+      ],
+      "interactionBounds": {
+        "center": [
+          0.0,
+          1.1682,
+          -0.1413
+        ],
+        "size": [
+          0.683,
+          0.4235,
+          0.1096
+        ],
+        "blenderCenter": [
+          0.0,
+          0.1413,
+          1.1682
+        ],
+        "blenderSize": [
+          0.683,
+          0.1096,
+          0.4235
+        ]
+      },
+      "cameraState": "studioDisplay",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "screenSleepWakeFade",
+      "initialState": "awake",
+      "activeState": "focused",
+      "resetBehavior": "keep_awake",
+      "portfolioContent": "Synchronized SefaOS technical engineering canvas: QuickMunch, SocialStream, DevConnect Pro, NLP",
+      "keyboardShortcut": "3",
+      "accessibilityLabel": "Focus 27-inch Apple Studio Display technical canvas",
+      "status": "ready"
+    },
+    {
+      "id": "server_rack_door",
+      "label": "Homelab Server Rack Glass Door",
+      "zone": "Infrastructure",
+      "module": "server-rack",
+      "rootObject": "ServerRack_Root",
+      "pivotObject": "ServerRack_DoorHinge",
+      "targetObjects": [
+        "ServerRack_GlassDoor",
+        "ServerRack_Handle"
+      ],
+      "interactionBounds": {
+        "center": [
+          2.06,
+          0.496,
+          0.066
+        ],
+        "size": [
+          0.652,
+          0.952,
+          0.124
+        ],
+        "blenderCenter": [
+          2.06,
+          -0.066,
+          0.496
+        ],
+        "blenderSize": [
+          0.652,
+          0.124,
+          0.952
+        ]
+      },
+      "cameraState": "infrastructure",
+      "animationType": "glb_clip",
+      "animationClip": "ServerRackDoor_Open",
+      "initialState": "closed",
+      "activeState": "open",
+      "resetBehavior": "reverse_to_closed",
+      "portfolioContent": "Open smoked-glass rack door to inspect QuickMunch k3s/Terraform/ArgoCD compute stack",
+      "keyboardShortcut": "5",
+      "accessibilityLabel": "Open or close server rack smoked-glass door",
+      "status": "ready"
+    },
+    {
+      "id": "server_rack_telemetry",
+      "label": "Server Rack Status LEDs & Cooling Fans",
+      "zone": "Infrastructure",
+      "module": "server-rack",
+      "rootObject": "ServerRack_Root",
+      "pivotObject": "ServerRack_Fans",
+      "targetObjects": [
+        "ServerRack_StatusLEDs",
+        "ServerRack_Fans",
+        "ServerRack_FanRotor_01",
+        "ServerRack_FanRotor_02",
+        "ServerRack_FanRotor_03"
+      ],
+      "interactionBounds": {
+        "center": [
+          2.06,
+          0.5189,
+          -0.24
+        ],
+        "size": [
+          0.542,
+          0.5038,
+          0.504
+        ],
+        "blenderCenter": [
+          2.06,
+          0.24,
+          0.5189
+        ],
+        "blenderSize": [
+          0.542,
+          0.504,
+          0.5038
+        ]
+      },
+      "cameraState": "serverRackDetail",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "serverLedStateMachine+serverFanSpin",
+      "initialState": "healthy_fans_on",
+      "activeState": "processing_or_warning_or_unavailable",
+      "resetBehavior": "healthy_fans_on",
+      "portfolioContent": "Illustrative server telemetry states (healthy, processing, warning, unavailable) linked to Phase 6 QuickMunch simulator",
+      "keyboardShortcut": "Shift+5",
+      "accessibilityLabel": "Cycle homelab server status LED state and toggle cooling fans",
+      "status": "ready"
+    },
+    {
+      "id": "achievements_gallery",
+      "label": "Achievements & Milestones Gallery",
+      "zone": "Achievements",
+      "module": "achievements",
+      "rootObject": "Achievements_Root",
+      "pivotObject": "Achievements_Root",
+      "targetObjects": [
+        "Achievement_Frame_01",
+        "Achievement_Frame_02",
+        "Achievement_Frame_03",
+        "Achievement_Frame_04",
+        "Achievement_Frame_05",
+        "Achievement_Image_01",
+        "Achievement_Image_02",
+        "Achievement_Image_03",
+        "Achievement_Image_04",
+        "Achievement_Image_05"
+      ],
+      "interactionBounds": {
+        "center": [
+          -0.85,
+          1.5325,
+          3.823
+        ],
+        "size": [
+          2.8,
+          0.845,
+          0.126
+        ],
+        "blenderCenter": [
+          -0.85,
+          -3.823,
+          1.5325
+        ],
+        "blenderSize": [
+          2.8,
+          0.126,
+          0.845
+        ]
+      },
+      "cameraState": "achievements",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "frameFocusHighlight",
+      "initialState": "overview_idle",
+      "activeState": "frame_01_to_05_focused",
+      "resetBehavior": "clear_selection",
+      "portfolioContent": "5 curated achievement archive placeholders (UIU CSE, Systems Engineering, QuickMunch, NLP Research, Verified Archive)",
+      "keyboardShortcut": "6",
+      "accessibilityLabel": "Navigate to Achievements Wall and inspect individual frames 1 through 5",
+      "status": "ready",
+      "items": [
+        {
+          "index": 1,
+          "object": "Achievement_Frame_01",
+          "imageSurface": "Achievement_Image_01",
+          "cameraState": "achievement_01",
+          "bounds": {
+            "center": [
+              0.27,
+              1.6,
+              3.823
+            ],
+            "size": [
+              0.5,
+              0.65,
+              0.08
+            ],
+            "blenderCenter": [
+              0.27,
+              -3.823,
+              1.6
+            ],
+            "blenderSize": [
+              0.5,
+              0.08,
+              0.65
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "object": "Achievement_Frame_02",
+          "imageSurface": "Achievement_Image_02",
+          "cameraState": "achievement_02",
+          "bounds": {
+            "center": [
+              -0.28,
+              1.44,
+              3.823
+            ],
+            "size": [
+              0.46,
+              0.6,
+              0.08
+            ],
+            "blenderCenter": [
+              -0.28,
+              -3.823,
+              1.44
+            ],
+            "blenderSize": [
+              0.46,
+              0.08,
+              0.6
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "object": "Achievement_Frame_03",
+          "imageSurface": "Achievement_Image_03",
+          "cameraState": "achievement_03",
+          "bounds": {
+            "center": [
+              -0.85,
+              1.56,
+              3.823
+            ],
+            "size": [
+              0.56,
+              0.73,
+              0.08
+            ],
+            "blenderCenter": [
+              -0.85,
+              -3.823,
+              1.56
+            ],
+            "blenderSize": [
+              0.56,
+              0.08,
+              0.73
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "object": "Achievement_Frame_04",
+          "imageSurface": "Achievement_Image_04",
+          "cameraState": "achievement_04",
+          "bounds": {
+            "center": [
+              -1.42,
+              1.44,
+              3.823
+            ],
+            "size": [
+              0.46,
+              0.6,
+              0.08
+            ],
+            "blenderCenter": [
+              -1.42,
+              -3.823,
+              1.44
+            ],
+            "blenderSize": [
+              0.46,
+              0.08,
+              0.6
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "object": "Achievement_Frame_05",
+          "imageSurface": "Achievement_Image_05",
+          "cameraState": "achievement_05",
+          "bounds": {
+            "center": [
+              -1.97,
+              1.6,
+              3.823
+            ],
+            "size": [
+              0.5,
+              0.65,
+              0.08
+            ],
+            "blenderCenter": [
+              -1.97,
+              -3.823,
+              1.6
+            ],
+            "blenderSize": [
+              0.5,
+              0.08,
+              0.65
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bookshelf_featured",
+      "label": "Floating Technical Library \u2014 Featured Books",
+      "zone": "Bookshelf",
+      "module": "bookshelf",
+      "rootObject": "Bookshelf_Root",
+      "pivotObject": "Bookshelf_Root",
+      "targetObjects": [
+        "Book_Featured_01",
+        "Book_Featured_02",
+        "Book_Featured_03",
+        "Book_Featured_04",
+        "Book_Featured_05"
+      ],
+      "interactionBounds": {
+        "center": [
+          2.9155,
+          1.485,
+          1.0965
+        ],
+        "size": [
+          0.309,
+          1.138,
+          0.909
+        ],
+        "blenderCenter": [
+          2.9155,
+          -1.0965,
+          1.485
+        ],
+        "blenderSize": [
+          0.309,
+          0.909,
+          1.138
+        ]
+      },
+      "cameraState": "bookshelf",
+      "animationType": "glb_clip",
+      "animationClip": "BookFeatured_01_Pull..BookFeatured_05_Pull",
+      "initialState": "shelved",
+      "activeState": "book_01_to_05_pulled",
+      "resetBehavior": "return_all_books_to_shelf",
+      "portfolioContent": "5 engineering foundation disciplines: Distributed Systems, Java/Spring Boot, Kubernetes/GitOps, Linux Systems, Applied NLP/SLMs",
+      "keyboardShortcut": "7",
+      "accessibilityLabel": "Navigate to Bookshelf and pull any of the 5 featured books for inspection",
+      "status": "ready",
+      "items": [
+        {
+          "index": 1,
+          "object": "Book_Featured_01",
+          "animationClip": "BookFeatured_01_Pull",
+          "cameraState": "featuredBook",
+          "bounds": {
+            "center": [
+              2.9155,
+              1.1035,
+              1.47
+            ],
+            "size": [
+              0.236,
+              0.305,
+              0.092
+            ],
+            "blenderCenter": [
+              2.9155,
+              -1.47,
+              1.1035
+            ],
+            "blenderSize": [
+              0.236,
+              0.092,
+              0.305
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "object": "Book_Featured_02",
+          "animationClip": "BookFeatured_02_Pull",
+          "cameraState": "featuredBook",
+          "bounds": {
+            "center": [
+              2.9155,
+              1.097,
+              1.42
+            ],
+            "size": [
+              0.231,
+              0.292,
+              0.088
+            ],
+            "blenderCenter": [
+              2.9155,
+              -1.42,
+              1.097
+            ],
+            "blenderSize": [
+              0.231,
+              0.088,
+              0.292
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "object": "Book_Featured_03",
+          "animationClip": "BookFeatured_03_Pull",
+          "cameraState": "featuredBook",
+          "bounds": {
+            "center": [
+              2.9155,
+              1.482,
+              0.77
+            ],
+            "size": [
+              0.236,
+              0.302,
+              0.09
+            ],
+            "blenderCenter": [
+              2.9155,
+              -0.77,
+              1.482
+            ],
+            "blenderSize": [
+              0.236,
+              0.09,
+              0.302
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "object": "Book_Featured_04",
+          "animationClip": "BookFeatured_04_Pull",
+          "cameraState": "featuredBook",
+          "bounds": {
+            "center": [
+              2.9155,
+              1.475,
+              0.72
+            ],
+            "size": [
+              0.226,
+              0.288,
+              0.086
+            ],
+            "blenderCenter": [
+              2.9155,
+              -0.72,
+              1.475
+            ],
+            "blenderSize": [
+              0.226,
+              0.086,
+              0.288
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "object": "Book_Featured_05",
+          "animationClip": "BookFeatured_05_Pull",
+          "cameraState": "featuredBook",
+          "bounds": {
+            "center": [
+              2.9155,
+              1.865,
+              1.13
+            ],
+            "size": [
+              0.239,
+              0.308,
+              0.092
+            ],
+            "blenderCenter": [
+              2.9155,
+              -1.13,
+              1.865
+            ],
+            "blenderSize": [
+              0.239,
+              0.092,
+              0.308
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "research_corner",
+      "label": "UIU Final-Year NLP Research Board & Tablet",
+      "zone": "Research",
+      "module": "research",
+      "rootObject": "Research_Root",
+      "pivotObject": "Research_Root",
+      "targetObjects": [
+        "Research_Board_Screen",
+        "Research_Tablet_Screen"
+      ],
+      "interactionBounds": {
+        "center": [
+          2.77,
+          1.255,
+          2.62
+        ],
+        "size": [
+          0.62,
+          1.162,
+          1.26
+        ],
+        "blenderCenter": [
+          2.77,
+          -2.62,
+          1.255
+        ],
+        "blenderSize": [
+          0.62,
+          1.26,
+          1.162
+        ]
+      },
+      "cameraState": "research",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "displayEmphasis",
+      "initialState": "board_overview",
+      "activeState": "board_or_tablet_focus",
+      "resetBehavior": "return_to_overview",
+      "portfolioContent": "Preliminary undergraduate research on numerical hallucinations in financial documents (SLMs, quantization, digit bias, Benford's Law, LoRA)",
+      "keyboardShortcut": "8",
+      "accessibilityLabel": "Inspect Research Board or focus Research Tablet notes",
+      "status": "ready"
+    },
+    {
+      "id": "photo_frame",
+      "label": "Personal Framed Photograph",
+      "zone": "PersonalObjects",
+      "module": "personal-objects",
+      "rootObject": "PhotoFrame_Root",
+      "pivotObject": "PhotoFrame_Body",
+      "targetObjects": [
+        "PhotoFrame_Body",
+        "PhotoFrame_Screen"
+      ],
+      "interactionBounds": {
+        "center": [
+          2.905,
+          1.442,
+          1.26
+        ],
+        "size": [
+          0.1549,
+          0.2286,
+          0.2975
+        ],
+        "blenderCenter": [
+          2.905,
+          -1.26,
+          1.442
+        ],
+        "blenderSize": [
+          0.1549,
+          0.2975,
+          0.2286
+        ]
+      },
+      "cameraState": "photoFrame",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "photoFrameCrossfade",
+      "initialState": "slide_0",
+      "activeState": "slide_cycling",
+      "resetBehavior": "slide_0",
+      "portfolioContent": "Owner-supplied personal photograph placeholder (neutral studio plate until genuine photos supplied)",
+      "keyboardShortcut": "9",
+      "accessibilityLabel": "Focus personal photo frame and cycle placeholder slides",
+      "status": "ready"
+    },
+    {
+      "id": "coffee_cup",
+      "label": "Matte Obsidian Ceramic Coffee Mug",
+      "zone": "Workstation",
+      "module": "workstation",
+      "rootObject": "Coffee_Cup",
+      "pivotObject": "Coffee_Steam",
+      "targetObjects": [
+        "Coffee_Cup",
+        "Coffee_Surface",
+        "Coffee_Steam"
+      ],
+      "interactionBounds": {
+        "center": [
+          0.3548,
+          0.7925,
+          0.186
+        ],
+        "size": [
+          0.2003,
+          0.152,
+          0.1826
+        ],
+        "blenderCenter": [
+          0.3548,
+          -0.186,
+          0.7925
+        ],
+        "blenderSize": [
+          0.2003,
+          0.1826,
+          0.152
+        ]
+      },
+      "cameraState": "workstation",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "coffeeSteamShader",
+      "initialState": "gentle_steam",
+      "activeState": "steam_pulse_or_paused",
+      "resetBehavior": "gentle_steam",
+      "portfolioContent": "Tactile studio atmosphere micro-interaction (auto-paused on Low quality or reduced motion)",
+      "keyboardShortcut": null,
+      "accessibilityLabel": "Toggle warm coffee steam animation",
+      "status": "ready"
+    },
+    {
+      "id": "embody_chair",
+      "label": "Herman Miller Embody Ergonomic Chair",
+      "zone": "Workstation",
+      "module": "workstation",
+      "rootObject": "Chair_Root",
+      "pivotObject": "Chair_Seat",
+      "targetObjects": [
+        "Chair_Seat",
+        "Chair_Backrest",
+        "Chair_Armrests"
+      ],
+      "interactionBounds": {
+        "center": [
+          -0.0845,
+          0.721,
+          0.9307
+        ],
+        "size": [
+          0.6694,
+          0.706,
+          0.691
+        ],
+        "blenderCenter": [
+          -0.0845,
+          -0.9307,
+          0.721
+        ],
+        "blenderSize": [
+          0.6694,
+          0.691,
+          0.706
+        ]
+      },
+      "cameraState": "workstation",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "chairSpringSwivel",
+      "initialState": "neutral_0deg",
+      "activeState": "swivel_pm18deg_spring",
+      "resetBehavior": "spring_to_neutral",
+      "portfolioContent": "Tactile swivel micro-interaction around vertical seat axis while wheelbase stays planted",
+      "keyboardShortcut": null,
+      "accessibilityLabel": "Swivel ergonomic desk chair",
+      "status": "ready"
+    },
+    {
+      "id": "monstera_plant",
+      "label": "Floor-Standing Monstera Deliciosa",
+      "zone": "Workstation",
+      "module": "workstation",
+      "rootObject": "Plant_Root",
+      "pivotObject": "Plant_Leaves",
+      "targetObjects": [
+        "Plant_Leaves"
+      ],
+      "interactionBounds": {
+        "center": [
+          -1.212,
+          0.7555,
+          -0.0848
+        ],
+        "size": [
+          1.0214,
+          0.7091,
+          1.0421
+        ],
+        "blenderCenter": [
+          -1.212,
+          0.0848,
+          0.7555
+        ],
+        "blenderSize": [
+          1.0214,
+          1.0421,
+          0.7091
+        ]
+      },
+      "cameraState": "workstation",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "monsteraLeafSway",
+      "initialState": "subtle_sway",
+      "activeState": "paused_on_reduced_motion",
+      "resetBehavior": "neutral_pose",
+      "portfolioContent": "Restrained organic micro-sway adding quiet studio life",
+      "keyboardShortcut": null,
+      "accessibilityLabel": "Decorative studio Monstera plant",
+      "status": "ready"
+    },
+    {
+      "id": "window_atmosphere",
+      "label": "Panoramic Window & Day/Twilight Switcher",
+      "zone": "Exterior",
+      "module": "exterior",
+      "rootObject": "Window_Root",
+      "pivotObject": "Window_Root",
+      "targetObjects": [
+        "Window_Glass",
+        "Exterior_SkyBackdrop",
+        "Exterior_SkylineTowers"
+      ],
+      "interactionBounds": {
+        "center": [
+          -2.625,
+          1.475,
+          1.5
+        ],
+        "size": [
+          0.16,
+          2.63,
+          3.18
+        ],
+        "blenderCenter": [
+          -2.625,
+          -1.5,
+          1.475
+        ],
+        "blenderSize": [
+          0.16,
+          3.18,
+          2.63
+        ]
+      },
+      "cameraState": "window",
+      "animationType": "procedural",
+      "animationClip": null,
+      "proceduralEffect": "dayNightPresetSwitch",
+      "initialState": "twilight",
+      "activeState": "daylight",
+      "resetBehavior": "twilight",
+      "portfolioContent": "Switch laboratory atmosphere between cinematic Twilight evening and crisp architectural Daylight",
+      "keyboardShortcut": "T",
+      "accessibilityLabel": "Focus panoramic window or toggle Twilight and Daylight atmosphere",
+      "status": "ready"
+    },
+    {
+      "id": "standing_desk_and_monitor_arm",
+      "label": "Standing Desk Height & Monitor Arm Articulation",
+      "zone": "Workstation",
+      "module": "workstation",
+      "rootObject": "Desk_Root",
+      "pivotObject": "Desk_Tabletop",
+      "targetObjects": [
+        "Desk_Tabletop",
+        "Desk_LeftLeg",
+        "Desk_RightLeg",
+        "MonitorArm_LowerJoint",
+        "MonitorArm_UpperJoint"
+      ],
+      "interactionBounds": {
+        "center": [
+          0.0,
+          0.725,
+          -0.0
+        ],
+        "size": [
+          1.66,
+          0.09,
+          0.86
+        ],
+        "blenderCenter": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "blenderSize": [
+          1.66,
+          0.86,
+          0.09
+        ]
+      },
+      "cameraState": "workstation",
+      "animationType": "deferred",
+      "animationClip": null,
+      "initialState": "seated_0.74m",
+      "activeState": "deferred",
+      "resetBehavior": "static",
+      "portfolioContent": "Deferred secondary mechanical interactions documented transparently (Desk legs are single-mesh per side & desktop devices/cables remain world-parented to preserve Phase 2 checkpoint integrity)",
+      "keyboardShortcut": null,
+      "accessibilityLabel": "Secondary standing desk and monitor arm articulation (deferred)",
+      "status": "deferred"
+    }
+  ]
+}

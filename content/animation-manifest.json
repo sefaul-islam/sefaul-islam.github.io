@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.0.0",
+  "fps": 24,
+  "blenderBakedClips": [
+    {
+      "clipName": "EntranceDoor_Open",
+      "module": "architecture",
+      "glbFile": "/models/architecture.glb",
+      "targets": [
+        "Entrance_DoorHinge",
+        "Entrance_Handle"
+      ],
+      "frameRange": [
+        1,
+        38
+      ],
+      "durationSeconds": 1.542,
+      "easing": "bezier_auto_clamped",
+      "restPose": "closed (0 deg Z)",
+      "activePose": "open inward (+92 deg Z) with -22 deg lever press",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "MacBookLid_Close",
+      "module": "workstation",
+      "glbFile": "/models/workstation.glb",
+      "targets": [
+        "MacBook_Hinge"
+      ],
+      "frameRange": [
+        1,
+        32
+      ],
+      "durationSeconds": 1.292,
+      "easing": "bezier_auto_clamped",
+      "restPose": "open working angle (-18.0 deg X / 108 deg from desk)",
+      "activePose": "closed flush (+89.4 deg X with +4.3mm clutch hinge offset, zero clipping)",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "ServerRackDoor_Open",
+      "module": "server-rack",
+      "glbFile": "/models/server-rack.glb",
+      "targets": [
+        "ServerRack_DoorHinge"
+      ],
+      "frameRange": [
+        1,
+        34
+      ],
+      "durationSeconds": 1.375,
+      "easing": "bezier_auto_clamped",
+      "restPose": "closed (0 deg Z)",
+      "activePose": "open outward (-122 deg Z, >0.70m clearance from desk)",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "BookFeatured_01_Pull",
+      "module": "bookshelf",
+      "glbFile": "/models/bookshelf.glb",
+      "targets": [
+        "Book_Featured_01"
+      ],
+      "frameRange": [
+        1,
+        26
+      ],
+      "durationSeconds": 1.042,
+      "easing": "bezier_auto_clamped",
+      "restPose": "shelved upright flush in row",
+      "activePose": "extended -0.165m X, lifted +0.006m Z, angled +18 deg Z",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "BookFeatured_02_Pull",
+      "module": "bookshelf",
+      "glbFile": "/models/bookshelf.glb",
+      "targets": [
+        "Book_Featured_02"
+      ],
+      "frameRange": [
+        1,
+        26
+      ],
+      "durationSeconds": 1.042,
+      "easing": "bezier_auto_clamped",
+      "restPose": "shelved upright flush in row",
+      "activePose": "extended -0.165m X, lifted +0.006m Z, angled +18 deg Z",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "BookFeatured_03_Pull",
+      "module": "bookshelf",
+      "glbFile": "/models/bookshelf.glb",
+      "targets": [
+        "Book_Featured_03"
+      ],
+      "frameRange": [
+        1,
+        26
+      ],
+      "durationSeconds": 1.042,
+      "easing": "bezier_auto_clamped",
+      "restPose": "shelved upright flush in row",
+      "activePose": "extended -0.165m X, lifted +0.006m Z, angled +18 deg Z",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "BookFeatured_04_Pull",
+      "module": "bookshelf",
+      "glbFile": "/models/bookshelf.glb",
+      "targets": [
+        "Book_Featured_04"
+      ],
+      "frameRange": [
+        1,
+        26
+      ],
+      "durationSeconds": 1.042,
+      "easing": "bezier_auto_clamped",
+      "restPose": "shelved upright flush in row",
+      "activePose": "extended -0.165m X, lifted +0.006m Z, angled +18 deg Z",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    },
+    {
+      "clipName": "BookFeatured_05_Pull",
+      "module": "bookshelf",
+      "glbFile": "/models/bookshelf.glb",
+      "targets": [
+        "Book_Featured_05"
+      ],
+      "frameRange": [
+        1,
+        26
+      ],
+      "durationSeconds": 1.042,
+      "easing": "bezier_auto_clamped",
+      "restPose": "shelved upright flush in row",
+      "activePose": "extended -0.165m X, lifted +0.006m Z, angled +18 deg Z",
+      "loop": "once_clamp",
+      "reversible": true,
+      "reducedMotionBehavior": "instant_snap_to_target_state"
+    }
+  ],
+  "runtimeProceduralEffects": [
+    {
+      "id": "serverLedStateMachine",
+      "module": "server-rack",
+      "targets": [
+        "ServerRack_StatusLEDs"
+      ],
+      "materials": [
+        "Mat_Infra_StatusLED_Green",
+        "Mat_Infra_StatusLED_Amber"
+      ],
+      "states": {
+        "healthy": {
+          "greenColor": "#2ee68a",
+          "greenIntensity": 2.4,
+          "amberColor": "#f59e0b",
+          "amberIntensity": 0.9,
+          "pulseHz": 0.55
+        },
+        "processing": {
+          "greenColor": "#38bdf8",
+          "greenIntensity": 3.4,
+          "amberColor": "#fbbf24",
+          "amberIntensity": 2.6,
+          "pulseHz": 3.2
+        },
+        "warning": {
+          "greenColor": "#f59e0b",
+          "greenIntensity": 1.4,
+          "amberColor": "#ff7a18",
+          "amberIntensity": 3.8,
+          "pulseHz": 2.1
+        },
+        "unavailable": {
+          "greenColor": "#ef4444",
+          "greenIntensity": 2.8,
+          "amberColor": "#7f1d1d",
+          "amberIntensity": 1.6,
+          "pulseHz": 1.1
+        }
+      },
+      "demandLoopPolicy": "pulse_only_when_active_or_focused_and_not_reduced_motion",
+      "reducedMotionBehavior": "static_state_color_no_pulse"
+    },
+    {
+      "id": "serverFanSpin",
+      "module": "server-rack",
+      "targets": [
+        "ServerRack_FanRotor_01",
+        "ServerRack_FanRotor_02",
+        "ServerRack_FanRotor_03"
+      ],
+      "axis": "Y_threejs_Z_blender",
+      "radiansPerSecond": {
+        "healthy": 8.5,
+        "processing": 18,
+        "warning": 14,
+        "unavailable": 0
+      },
+      "demandLoopPolicy": "invalidate_only_when_fans_running_and_rack_visible_or_focused",
+      "reducedMotionBehavior": "paused_static_blades"
+    },
+    {
+      "id": "coffeeSteamShader",
+      "module": "workstation",
+      "anchorObject": "Coffee_Steam",
+      "technique": "lightweight_custom_glsl_wispy_billboard_plane_2_tris",
+      "opacityMax": 0.24,
+      "riseSpeed": 0.35,
+      "demandLoopPolicy": "disabled_on_low_quality_offscreen_or_reduced_motion",
+      "reducedMotionBehavior": "hidden"
+    },
+    {
+      "id": "screenSleepWakeFade",
+      "module": "workstation",
+      "targets": [
+        "MacBook_Screen",
+        "StudioDisplay_Screen"
+      ],
+      "materials": [
+        "Mat_Screen_MacBook",
+        "Mat_Screen_StudioDisplay"
+      ],
+      "awakeEmissiveIntensity": 1,
+      "sleepEmissiveIntensity": 0.05,
+      "transitionSeconds": 0.45,
+      "reducedMotionBehavior": "instant_switch"
+    },
+    {
+      "id": "photoFrameCrossfade",
+      "module": "personal-objects",
+      "targets": [
+        "PhotoFrame_Screen"
+      ],
+      "transitionSeconds": 0.5,
+      "reducedMotionBehavior": "instant_swap"
+    },
+    {
+      "id": "monsteraLeafSway",
+      "module": "workstation",
+      "targets": [
+        "Plant_Leaves"
+      ],
+      "maxAmplitudeDeg": 0.85,
+      "frequencyHz": 0.22,
+      "demandLoopPolicy": "paused_when_idle_settled_or_reduced_motion",
+      "reducedMotionBehavior": "static_neutral_pose"
+    },
+    {
+      "id": "chairSpringSwivel",
+      "module": "workstation",
+      "targets": [
+        "Chair_Seat"
+      ],
+      "axis": "Y_threejs_Z_blender",
+      "maxAngleDeg": 18,
+      "settleDurationSeconds": 0.85,
+      "reducedMotionBehavior": "instant_small_angle_toggle"
+    }
+  ],
+  "deferredSecondaryRigs": [
+    {
+      "id": "standingDeskLift",
+      "reason": "Desk_LeftLeg and Desk_RightLeg are currently single combined meshes per leg (telescoping upper/lower stages not separated), and MacBook_Root, StudioDisplay_Root, MonitorArm_Clamp, Coffee_Cup, and Cable_* are world-parented in preserved Phase 2 workstation checkpoints. Re-rigging would require modifying preserved workstation topology and cable deformation."
+    },
+    {
+      "id": "monitorArmArticulation",
+      "reason": "StudioDisplay_Root is kept aligned strictly at X=0.0 with static Thunderbolt/power cables; dynamic arm articulation would deform or detach rigid desk cables without adding core portfolio value."
+    }
+  ]
+}

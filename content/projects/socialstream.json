@@ -1,0 +1,78 @@
+{
+  "id": "socialstream",
+  "title": "SocialStream",
+  "subtitle": "Full-Stack Movie Streaming & Collaborative Filtering Recommendation Platform",
+  "category": "Full-Stack · Applied ML & Real-Time",
+  "status": "Implemented (Docker Compose Local Stack)",
+  "availabilityNote": "Verified local multi-container Docker Compose architecture (Nginx + React 19 + Spring Boot 4.0 + FastAPI + MySQL 8.0 + Redis 7); no claim of live public hosting.",
+  "featured": true,
+  "repositories": [
+    {
+      "name": "SocialStream",
+      "role": "Spring Boot Backend, FastAPI TruncatedSVD Recommender & React Frontend",
+      "url": "https://github.com/sefaul-islam/SocialStream"
+    }
+  ],
+  "overview": "SocialStream combines a Spring Boot 4.0 social and streaming backend, real-time WebSocket watch rooms, and a dedicated Python/FastAPI collaborative filtering recommendation service powered by scikit-learn TruncatedSVD. User watch duration, likes, dislikes, and search signals feed a user-item preference matrix cached in Redis.",
+  "problem": "Building a media application that goes beyond static catalog browsing requires capturing behavioral feedback cleanly, bridging a JVM transactional backend with Python ML tooling without blocking API latency, and gracefully serving cold-start users who lack interaction history.",
+  "stack": [
+    "Java 21",
+    "Spring Boot 4.0",
+    "Spring Security (JWT)",
+    "Spring WebSockets",
+    "Python 3.11+ & FastAPI",
+    "scikit-learn (TruncatedSVD)",
+    "Pandas & SQLAlchemy",
+    "React 19",
+    "Vite 7 & Tailwind CSS 4",
+    "Zustand",
+    "MySQL 8.0",
+    "Redis 7",
+    "Nginx",
+    "Cloudinary (Frontend Media)",
+    "Docker Compose"
+  ],
+  "architecturalDecisions": [
+    {
+      "title": "Polyglot Backend Split (Spring Boot + FastAPI)",
+      "detail": "Core authentication, social graph, WebSocket watch rooms, and interaction capture stay in Java/Spring Boot (:8080), while matrix factorization and model serialization run in an isolated Python/FastAPI microservice (:8001) with read-only MySQL access."
+    },
+    {
+      "title": "Weighted Behavioral Scoring + TruncatedSVD (50 Latent Features)",
+      "detail": "Interaction scores combine base view (1.0), watch percentage bonus ((watch% / 100) * 2.0), and like/dislike signal (+3.0 / -2.0, clipped at 0) over a 90-day lookback window before fitting TruncatedSVD."
+    },
+    {
+      "title": "Redis Read-Through Cache & Cold-Start Fallback",
+      "detail": "Personalized recommendations are cached in Redis (1-hour TTL) and invalidated on demand; users absent from the trained matrix automatically fall back to a popularity formula (viewCount * 0.7 + rating * 0.3 * 100)."
+    }
+  ],
+  "implementationHighlights": [
+    "InteractionController & RecommendationController (:8080) with Spring @Scheduled cron triggering automated daily model retraining at 2:00 AM.",
+    "RoomWebSocketController & DirectMessagesController enabling collaborative media playback rooms and direct messaging.",
+    "recommendation-service/models/collaborative_filtering.py implementing data preparation, TruncatedSVD factorization, model.pkl persistence, and popularity cold-start scoring.",
+    "Nginx frontend container serving the React 19 Vite bundle while reverse-proxying /api/* and /ws/* to Spring Boot on a single origin."
+  ],
+  "challenges": [
+    "Sharing JWT signing validation cleanly between Spring Boot and FastAPI so administrative training endpoints stay protected across languages.",
+    "Handling sparse early datasets cleanly (requiring at least 10 interactions before SVD fitting and falling back to trending items for cold-start users)."
+  ],
+  "tradeoffs": [
+    "FastAPI reads the shared MySQL 8.0 database directly for batch training simplicity rather than maintaining a separate analytics store or event stream.",
+    "Batch daily retraining + serialized model.pkl keeps memory and compute predictable for a single-host Docker Compose stack at the cost of non-real-time model updates."
+  ],
+  "deploymentApproach": "Full 5-container Docker Compose orchestration (Nginx/React frontend, Spring Boot backend, FastAPI ML service, MySQL 8.0, Redis 7) with environment configuration.",
+  "limitations": [
+    "Verified persistence uses MySQL 8.0 and Redis 7 only (an earlier GitHub profile summary mentioned MongoDB, which is not present in the verified repository codebase).",
+    "Collaborative filtering quality depends on interaction volume; cold-start and sparse catalogs rely on trending popularity fallback."
+  ],
+  "lessonsLearned": [
+    "Separating ML inference/training into a dedicated FastAPI service keeps the primary Spring Boot API responsive and cleanly isolates Python scientific dependencies.",
+    "Simple explicit fallback paths (cold-start trending, Redis TTLs, health checks) matter just as much as the underlying factorization algorithm."
+  ],
+  "pipeline": [
+    { "step": "1. Capture", "label": "React + Spring Boot (:8080)", "detail": "Records watch %, likes/dislikes, and searches into MySQL (video_views, video_likes, search_history)." },
+    { "step": "2. Score", "label": "Preference Matrix (90-day window)", "detail": "score = max(0, 1.0 + (watch%/100)*2.0 + (+3.0 like | -2.0 dislike))." },
+    { "step": "3. Factorize", "label": "FastAPI TruncatedSVD (:8001)", "detail": "Daily 2:00 AM cron trains 50-component SVD (R ≈ U × Vᵀ) and writes model.pkl." },
+    { "step": "4. Serve & Cache", "label": "Redis 7 (1 hr TTL) + Cold-Start", "detail": "Serves cached For-You predictions or trending fallback (views*0.7 + rating*30) for unseen users." }
+  ]
+}

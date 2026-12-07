@@ -1,0 +1,113 @@
+name: Build, Verify & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Minimum read-only default permissions; deployment permissions are strictly scoped to the deploy job
+permissions:
+  contents: read
+
+# Prevent competing GitHub Pages deployments without cancelling an active production release
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI — Lint, Typecheck, Test, Build & Smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js & restore pnpm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run static quality & security lint
+        run: pnpm run lint
+
+      - name: Run TypeScript typecheck
+        run: pnpm run typecheck
+
+      - name: Run automated unit & content tests
+        run: pnpm test
+
+      - name: Build production static bundle
+        env:
+          VITE_BASE_PATH: "/"
+        run: pnpm run build
+
+      - name: Validate production asset sizes & budgets
+        run: pnpm run check:assets
+
+      - name: Install Playwright Chromium for production smoke tests
+        run: pnpm exec playwright-core install --with-deps chromium
+
+      - name: Run Playwright production static-server smoke tests
+        env:
+          CI: "true"
+        run: pnpm run test:smoke
+
+      - name: Upload GitHub Pages production artifact (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy production artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify-deployed:
+    name: Post-Deployment Live Smoke Check
+    needs: deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout verification script
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify deployed HTTPS site & critical assets (with propagation retries)
+        env:
+          DEPLOY_URL: ${{ needs.deploy.outputs.page_url }}
+        run: node scripts/verify-deployed-site.mjs

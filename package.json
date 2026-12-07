@@ -1,0 +1,48 @@
+{
+  "name": "the-obsidian-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Obsidian Lab — Interactive 3D Personal Portfolio & SefaOS (Production GitHub Pages)",
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "lint": "node scripts/lint-check.mjs",
+    "typecheck": "tsc -b",
+    "test": "node --test scripts/run-unit-tests.mjs",
+    "build": "tsc -b && vite build",
+    "check:assets": "node scripts/check-asset-budgets.mjs",
+    "test:smoke": "node scripts/smoke-test-production.mjs",
+    "verify:deployed": "node scripts/verify-deployed-site.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "optimize-glb": "node scripts/optimize-glb.mjs",
+    "optimize-phase5": "node scripts/optimize-phase5-modules.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
+    "gsap": "^3.12.5",
+    "meshoptimizer": "^0.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.0.10",
+    "@gltf-transform/core": "^4.0.10",
+    "@gltf-transform/extensions": "^4.0.10",
+    "@gltf-transform/functions": "^4.0.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.49.1",
+    "sharp": "^0.33.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

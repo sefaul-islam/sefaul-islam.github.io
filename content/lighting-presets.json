@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "strategy": "hybrid_baked_uv1_lightmaps_plus_single_rt_shadow_key",
+  "dayNightTransitionArchitecture": {
+    "chosenMode": "preset_texture_switch_with_smooth_rt_light_and_intensity_tween",
+    "memoryComparison": {
+      "switchingActiveKtx2VRAM_MB": 2.67,
+      "blendingSimultaneousKtx2VRAM_MB": 5.33,
+      "sharedStaticAO_Ktx2VRAM_MB": 2.67,
+      "exteriorSkyAndTower_Ktx2VRAM_MB": 0.92,
+      "previousPhase4WebPActiveVRAM_MB": 21.34,
+      "note": "With UASTC KTX2 (BC7 1 BPP), each 1024x1024 atlas occupies 1.33 MB GPU VRAM (4x reduction vs RGBA8). Active preset switching keeps active lightmaps at 2.67 MB vs 5.33 MB for simultaneous dual-blending."
+    }
+  },
+  "uv1AtlasBindings": {
+    "room_horiz": {
+      "meshes": [
+        "Room_Floor",
+        "Room_Ceiling",
+        "Room_AreaRug"
+      ],
+      "aoMap": "/textures/baked/phase5/room_horiz_ao.ktx2",
+      "uvChannel": 1,
+      "flipY": false,
+      "aoMapFallback": "/textures/baked/phase5/room_horiz_ao.webp"
+    },
+    "room_walls": {
+      "meshes": [
+        "Room_Walls_StaticBatched",
+        "FeatureWall_AcousticBacking"
+      ],
+      "aoMap": "/textures/baked/phase5/room_walls_ao.ktx2",
+      "uvChannel": 1,
+      "flipY": false,
+      "aoMapFallback": "/textures/baked/phase5/room_walls_ao.webp"
+    }
+  },
+  "presets": {
+    "twilight": {
+      "id": "twilight",
+      "label": "Twilight Studio",
+      "backgroundHex": "#080b10",
+      "toneMappingExposure": 1,
+      "lightmaps": {
+        "room_horiz": "/textures/baked/phase5/room_horiz_lm_twilight.ktx2",
+        "room_horizFallback": "/textures/baked/phase5/room_horiz_lm_twilight.webp",
+        "room_walls": "/textures/baked/phase5/room_walls_lm_twilight.ktx2",
+        "room_wallsFallback": "/textures/baked/phase5/room_walls_lm_twilight.webp"
+      },
+      "lightMapIntensity": 1.15,
+      "aoMapIntensity": 0.85,
+      "exterior": {
+        "skyTexture": "/textures/phase5/twilight_skyline_2k.ktx2",
+        "skyEmissiveIntensity": 1.15,
+        "towerTexture": "/textures/phase5/twilight_tower_512.ktx2",
+        "towerEmissiveIntensity": 0.85,
+        "skyTextureFallback": "/textures/phase5/twilight_skyline_2k.webp",
+        "towerTextureFallback": "/textures/phase5/twilight_tower_512.webp"
+      },
+      "hdri": {
+        "file": "/hdri/wooden_studio_05_1k.hdr",
+        "intensityMultiplier": 0.62,
+        "rotationYDeg": 245
+      },
+      "realtimeLights": {
+        "hemisphere": {
+          "sky": "#566a87",
+          "ground": "#1a130e",
+          "intensity": 0.16
+        },
+        "keyDirectional": {
+          "position": [
+            0.95,
+            2.45,
+            1.05
+          ],
+          "color": "#ffdfb8",
+          "intensity": 2.35
+        },
+        "windowDirectional": {
+          "position": [
+            -2.6,
+            1.45,
+            1.5
+          ],
+          "color": "#5f88c7",
+          "intensity": 0.42
+        },
+        "warmFeaturePoint": {
+          "position": [
+            0.05,
+            1.65,
+            -0.48
+          ],
+          "color": "#ffc17a",
+          "intensity": 1.25,
+          "distance": 5.5
+        },
+        "rackAccentPoint": {
+          "position": [
+            1.92,
+            1.68,
+            0.45
+          ],
+          "color": "#f0e6d8",
+          "intensity": 0.72,
+          "distance": 3.4
+        }
+      },
+      "architecturalEmissive": {
+        "Mat_Arch_WarmLED": 3,
+        "Mat_Arch_WarmLEDSoft": 2.2
+      }
+    },
+    "daylight": {
+      "id": "daylight",
+      "label": "Daylight Studio",
+      "backgroundHex": "#8fb4d8",
+      "toneMappingExposure": 1.08,
+      "lightmaps": {
+        "room_horiz": "/textures/baked/phase5/room_horiz_lm_daylight.ktx2",
+        "room_horizFallback": "/textures/baked/phase5/room_horiz_lm_daylight.webp",
+        "room_walls": "/textures/baked/phase5/room_walls_lm_daylight.ktx2",
+        "room_wallsFallback": "/textures/baked/phase5/room_walls_lm_daylight.webp"
+      },
+      "lightMapIntensity": 1.38,
+      "aoMapIntensity": 0.82,
+      "exterior": {
+        "skyTexture": "/textures/phase5/daylight_skyline_2k.ktx2",
+        "skyEmissiveIntensity": 1.25,
+        "towerTexture": "/textures/phase5/daylight_tower_512.ktx2",
+        "towerEmissiveIntensity": 0.45,
+        "skyTextureFallback": "/textures/phase5/daylight_skyline_2k.webp",
+        "towerTextureFallback": "/textures/phase5/daylight_tower_512.webp"
+      },
+      "hdri": {
+        "file": "/hdri/wooden_studio_05_1k.hdr",
+        "intensityMultiplier": 0.98,
+        "rotationYDeg": 195
+      },
+      "realtimeLights": {
+        "hemisphere": {
+          "sky": "#bfd8f2",
+          "ground": "#4d4035",
+          "intensity": 0.48
+        },
+        "keyDirectional": {
+          "position": [
+            -2.35,
+            2.35,
+            1.45
+          ],
+          "color": "#eef5ff",
+          "intensity": 2.95
+        },
+        "windowDirectional": {
+          "position": [
+            1.2,
+            2.2,
+            1.1
+          ],
+          "color": "#fff3e2",
+          "intensity": 0.75
+        },
+        "warmFeaturePoint": {
+          "position": [
+            0.05,
+            1.65,
+            -0.48
+          ],
+          "color": "#ffe8cc",
+          "intensity": 0.45,
+          "distance": 4.8
+        },
+        "rackAccentPoint": {
+          "position": [
+            1.92,
+            1.68,
+            0.45
+          ],
+          "color": "#eef4fc",
+          "intensity": 0.65,
+          "distance": 3.6
+        }
+      },
+      "architecturalEmissive": {
+        "Mat_Arch_WarmLED": 1.2,
+        "Mat_Arch_WarmLEDSoft": 0.9
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "2.0.0",
+  "note": "Verified technical capabilities grouped by discipline — no arbitrary proficiency percentages or ratings.",
+  "categories": [
+    {
+      "id": "languages",
+      "title": "Programming Languages",
+      "summary": "Primary languages used across backend services, web frontends, automation scripts, and ML pipelines.",
+      "items": [
+        { "name": "Java 21", "projects": ["quickmunch", "socialstream"] },
+        { "name": "Python", "projects": ["socialstream", "devconnect-pro"] },
+        { "name": "TypeScript", "projects": ["quickmunch"] },
+        { "name": "JavaScript", "projects": ["socialstream", "devconnect-pro"] },
+        { "name": "SQL", "projects": ["quickmunch", "socialstream", "devconnect-pro"] },
+        { "name": "Bash / Shell", "projects": ["quickmunch", "devconnect-pro"] }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend Engineering",
+      "summary": "Modular microservices, API gateways, authentication flows, real-time messaging, and reliable persistence.",
+      "items": [
+        { "name": "Spring Boot 4", "projects": ["quickmunch", "socialstream"] },
+        { "name": "Spring Cloud Gateway", "projects": ["quickmunch"] },
+        { "name": "Spring Security & OAuth2 / OIDC", "projects": ["quickmunch", "socialstream"] },
+        { "name": "FastAPI", "projects": ["socialstream", "devconnect-pro"] },
+        { "name": "RabbitMQ & Event-Driven Services", "projects": ["quickmunch"] },
+        { "name": "WebSockets", "projects": ["socialstream"] }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend Engineering",
+      "summary": "Clean, responsive TypeScript & React interfaces plus interactive 3D web experiences.",
+      "items": [
+        { "name": "React 18 / 19", "projects": ["quickmunch", "socialstream", "devconnect-pro"] },
+        { "name": "Vite", "projects": ["quickmunch", "socialstream"] },
+        { "name": "Tailwind CSS & Modern CSS", "projects": ["quickmunch", "socialstream"] },
+        { "name": "TanStack Query & Zustand", "projects": ["quickmunch"] },
+        { "name": "Three.js & React Three Fiber", "projects": [] }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "summary": "Relational schema modeling, Flyway migrations, in-memory read caching, and queue backing stores.",
+      "items": [
+        { "name": "PostgreSQL 17", "projects": ["quickmunch", "devconnect-pro"] },
+        { "name": "MySQL 8.0", "projects": ["socialstream"] },
+        { "name": "Redis 7 (Cache & Queues)", "projects": ["quickmunch", "socialstream", "devconnect-pro"] },
+        { "name": "Hibernate / Spring Data JPA", "projects": ["quickmunch", "socialstream"] },
+        { "name": "Flyway Schema Migrations", "projects": ["quickmunch"] }
+      ]
+    },
+    {
+      "id": "cloud-devops",
+      "title": "Cloud & DevOps",
+      "summary": "Infrastructure as Code, containerization, lightweight Kubernetes, declarative GitOps, and observability.",
+      "items": [
+        { "name": "AWS (EC2, RDS, S3, CloudFront, SSM, IAM)", "projects": ["quickmunch", "devconnect-pro"] },
+        { "name": "Terraform", "projects": ["quickmunch", "devconnect-pro"] },
+        { "name": "Docker (Multi-Stage Builds)", "projects": ["quickmunch", "socialstream", "devconnect-pro"] },
+        { "name": "Kubernetes (k3s) & Kustomize", "projects": ["quickmunch", "devconnect-pro"] },
+        { "name": "Argo CD & GitHub Actions", "projects": ["quickmunch", "devconnect-pro"] },
+        { "name": "Keycloak 26 & External Secrets Operator", "projects": ["quickmunch"] },
+        { "name": "Prometheus, Grafana & Loki", "projects": ["devconnect-pro"] }
+      ]
+    },
+    {
+      "id": "ai-research",
+      "title": "AI & Research",
+      "summary": "Applied recommendation modeling and ongoing undergraduate NLP research at UIU.",
+      "items": [
+        { "name": "Small Language Models (SLMs)", "projects": [] },
+        { "name": "Model Quantization Analysis (FP16 / 8-bit / 4-bit)", "projects": [] },
+        { "name": "LoRA Parameter-Efficient Fine-Tuning", "projects": [] },
+        { "name": "Numerical Hallucination & Benford Diagnostics", "projects": [] },
+        { "name": "Collaborative Filtering (scikit-learn TruncatedSVD)", "projects": ["socialstream"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting — The Obsidian Lab | Muhammad Sefaul Islam</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      (function () {
+        var knownRoutes = ['lite', 'accessible', 'about', 'projects', 'skills', 'research', 'contact', 'resume'];
+        var segs = window.location.pathname.split('/').filter(Boolean);
+        var last = (segs[segs.length - 1] || '').toLowerCase();
+        var targetHash = knownRoutes.indexOf(last) !== -1 ? '#/' + last : '#/';
+        var basePath = knownRoutes.indexOf(last) !== -1
+          ? '/' + segs.slice(0, -1).join('/') + (segs.length > 1 ? '/' : '')
+          : '/';
+        window.location.replace(basePath + window.location.search + targetHash);
+      })();
+    </script>
+  </head>
+  <body style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 32px; background: #080a0e; color: #eef1f6;">
+    <p>Redirecting to <a href="/" style="color: #eac99d;">The Obsidian Lab — Muhammad Sefaul Islam</a>…</p>
+  </body>
+</html>

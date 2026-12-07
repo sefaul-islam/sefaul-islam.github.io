@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "ownerSuppliedCount": 1,
+  "note": "Slide 01 displays an EXIF-stripped owner-supplied portrait (public/photographs/photo-01.webp). Additional slots remain neutral placeholders until supplied.",
+  "slides": [
+    {
+      "id": "photo-01",
+      "index": 0,
+      "title": "Muhammad Sefaul Islam",
+      "caption": "Personal portrait — Dhaka, Bangladesh.",
+      "date": "Owner Portrait",
+      "isPlaceholder": false,
+      "imageUrl": "/photographs/photo-01.webp"
+    },
+    {
+      "id": "photo-02",
+      "index": 1,
+      "title": "Personal Archive Slot 02",
+      "caption": "Reserved for an owner-supplied engineering hackathon, team, or university moment.",
+      "date": "Awaiting Upload",
+      "isPlaceholder": true,
+      "imageUrl": null
+    },
+    {
+      "id": "photo-03",
+      "index": 2,
+      "title": "Personal Archive Slot 03",
+      "caption": "Reserved for an owner-supplied photograph beyond engineering (EXIF-stripped before publishing).",
+      "date": "Awaiting Upload",
+      "isPlaceholder": true,
+      "imageUrl": null
+    }
+  ]
+}

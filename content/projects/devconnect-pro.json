@@ -1,0 +1,68 @@
+{
+  "id": "devconnect-pro",
+  "title": "DevConnect Pro",
+  "subtitle": "End-to-End Microservices CI/CD, GitOps & Observability Automation Lab",
+  "category": "DevOps · Kubernetes & Observability",
+  "status": "Completed DevOps Automation Implementation (Adapted from bongoDev Course Blueprint)",
+  "availabilityNote": "Hands-on DevOps & cloud-engineering deployment project adapted from a bongoDev educational microservices blueprint; repository verified with custom AWS Terraform, GitHub Actions, Argo CD, and Prometheus/Grafana/Loki manifests.",
+  "featured": true,
+  "repositories": [
+    {
+      "name": "micro_service_automation (DevConnect Pro)",
+      "role": "10-Component Microservices Stack, Terraform EC2 k3s, CI/CD, GitOps & Observability",
+      "url": "https://github.com/sefaul-islam/micro_service_automation"
+    }
+  ],
+  "overview": "DevConnect Pro (repository: micro_service_automation) is an end-to-end DevOps and cloud-automation project deploying a 10-component containerized social application (React/Nginx frontend, 6 FastAPI microservices, async Redis Queue worker, PostgreSQL, and Redis) onto AWS EC2 k3s with Terraform, GitHub Actions security scanning, Kustomize + Argo CD GitOps, and Prometheus/Grafana/Loki observability.",
+  "problem": "Transitioning a multi-service Docker Compose stack into an automated, observable, security-scanned Kubernetes delivery pipeline requires wiring IaC, vulnerability gates, immutable GitOps updates, and containerd-compatible monitoring end to end.",
+  "stack": [
+    "Python & FastAPI",
+    "React & Nginx",
+    "PostgreSQL & Redis Queue",
+    "Docker & Docker Compose",
+    "Terraform (AWS EC2 / SG / IAM SSM)",
+    "Kubernetes (k3s) & Kustomize",
+    "GitHub Actions",
+    "Argo CD",
+    "Trivy & OWASP Dependency-Check",
+    "SonarQube (Optional Gate)",
+    "Prometheus & ServiceMonitors",
+    "Grafana, Loki & Grafana Alloy",
+    "cAdvisor, node-exporter & kube-state-metrics"
+  ],
+  "architecturalDecisions": [
+    {
+      "title": "Asynchronous Post Creation via Redis Queue & Worker",
+      "detail": "post-service enqueues creation jobs into Redis Queue while worker-service persists posts asynchronously to PostgreSQL and exposes Prometheus worker metrics on port 9100."
+    },
+    {
+      "title": "Automated CI Quality, Security & GitOps Promotion Pipeline",
+      "detail": ".github/workflows/ci-cd.yml runs Python/frontend tests, Trivy filesystem & image vulnerability scans, OWASP Dependency-Check, optional SonarQube analysis, Docker Hub push, automated Kustomize SHA image update, and EC2 Argo CD health verification."
+    },
+    {
+      "title": "Full k3s/containerd-Tuned Observability Stack",
+      "detail": "Custom k8s/monitoring manifests configure ServiceMonitors for FastAPI /prometheus and Worker :9100/metrics, Loki + Grafana Alloy log collection, and k3s containerd host paths (/var/lib/containerd) for cAdvisor."
+    }
+  ],
+  "implementationHighlights": [
+    "10 containerized components across k8s/base/ and k8s/overlays/prod/ managed declaratively via Argo CD (k8s/argocd/devconnect-application.yaml).",
+    "Terraform EC2 provisioning (terraform/main.tf) configuring Ubuntu 22.04, security groups, SSM IAM role, and bootstrap scripts (01-install-docker.sh through 05-bootstrap-devconnect.sh).",
+    "Dedicated /prometheus metric endpoints on FastAPI services to avoid route collision with the /api/analytics/metrics application endpoint."
+  ],
+  "challenges": [
+    "Standard Docker-oriented cAdvisor manifests fail on k3s because k3s uses containerd rather than Docker; adjusted DaemonSet mounts to /var/lib/containerd and /run/containerd.",
+    "Coordinating multi-service container builds, security scanning gates, and automated GitOps manifest commits without race conditions."
+  ],
+  "tradeoffs": [
+    "In-repo Kustomize GitOps updates keep the learning project self-contained, whereas QuickMunch later adopted a stricter three-repository boundary.",
+    "Demo Kubernetes secret manifests are used for lab ergonomics; the README explicitly notes replacing them with external secret managers for production workloads."
+  ],
+  "deploymentApproach": "Terraform provisions the AWS EC2 host; bootstrap scripts install Docker, k3s, Argo CD, and kube-prometheus-stack + Loki/Alloy; pushes to main trigger GitHub Actions build/scan/push + Kustomize SHA update reconciled by Argo CD.",
+  "limitations": [
+    "Adapted from a bongoDev DevOps instructional project blueprint (explicitly attributed — not claimed as an original commercial product).",
+    "Lab-grade Kubernetes Secret manifests and optional EC2 SSH verification are simplified compared to QuickMunch's SSM Session Manager + External Secrets Operator architecture."
+  ],
+  "lessonsLearned": [
+    "Direct experience wiring Trivy, OWASP, Prometheus ServiceMonitors, Loki, and Argo CD directly informed the cleaner three-repository separation and AWS SSM/ESO security model built next in QuickMunch."
+  ]
+}

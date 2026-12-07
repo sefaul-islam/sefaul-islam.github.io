@@ -1,0 +1,40 @@
+# Dependencies & package manager caches
+node_modules/
+.pnpm-store/
+
+# Production build outputs & TypeScript caches (built in CI)
+dist/
+*.tsbuildinfo
+
+# Local development & Blender source workspaces (never published to GitHub Pages)
+blender/
+references/
+checkpoints/
+.tools/
+
+# Internal agentic instructions, phase reports, checklists & planning docs (local only)
+AGENTS.md
+PHASE*_REPORT.md
+MISSING_PERSONAL_ASSETS.md
+CONTENT_VERIFICATION.md
+IMPLEMENTATION_PLAN.md
+DESIGN.md
+ASSET_MANIFEST.md
+FRONTEND_ARCHITECTURE.md
+INTERACTION_MAP.md
+PERFORMANCE_BUDGET.md
+
+# Local environment & secret files
+.env
+.env.*
+!.env.example
+
+# Logs, temporary & test artifacts
+*.log
+npm-debug.log*
+pnpm-debug.log*
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+Thumbs.db

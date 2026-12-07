@@ -1,0 +1,939 @@
+{
+  "schemaVersion": "1.0.0",
+  "coordinateMapping": "Three.js Y-up: (x, y, z)_three = (x, z, -y)_blender",
+  "safeNavigationBasinThree": {
+    "x": [
+      -1.65,
+      1.85
+    ],
+    "y": [
+      0.95,
+      2.15
+    ],
+    "z": [
+      1.35,
+      3.45
+    ]
+  },
+  "entranceSequence": {
+    "skippable": true,
+    "startState": "entranceStart",
+    "endState": "entranceArrived",
+    "doorClip": "EntranceDoor_Open",
+    "waypointsThree": [
+      [
+        1.51,
+        1.38,
+        4.68
+      ],
+      [
+        1.51,
+        1.44,
+        3.92
+      ],
+      [
+        1.46,
+        1.47,
+        3.38
+      ],
+      [
+        1.4,
+        1.48,
+        2.92
+      ]
+    ],
+    "durationSeconds": 2.4
+  },
+  "cameras": {
+    "entranceStart": {
+      "id": "entranceStart",
+      "blenderCamera": "Camera_EntranceStart",
+      "position": [
+        1.51,
+        1.38,
+        4.68
+      ],
+      "target": [
+        1.51,
+        1.24,
+        3.86
+      ],
+      "blenderPosition": [
+        1.51,
+        -4.68,
+        1.38
+      ],
+      "blenderTarget": [
+        1.51,
+        -3.86,
+        1.24
+      ],
+      "fov": 35.12,
+      "lensMm": 32.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.9,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "entrance",
+        "entranceArrived",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Outside doorway intro origin facing closed walnut door"
+    },
+    "entrance": {
+      "id": "entrance",
+      "blenderCamera": "Camera_Entrance",
+      "position": [
+        1.36,
+        1.48,
+        3.52
+      ],
+      "target": [
+        0.08,
+        1.05,
+        0.05
+      ],
+      "blenderPosition": [
+        1.36,
+        -3.52,
+        1.48
+      ],
+      "blenderTarget": [
+        0.08,
+        -0.05,
+        1.05
+      ],
+      "fov": 42.0,
+      "lensMm": 25.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.15,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "overview",
+        "workstation",
+        "infrastructure",
+        "achievements",
+        "bookshelf",
+        "research",
+        "window"
+      ],
+      "allowOrbit": true,
+      "notes": "Primary arrival framing workstation, feature wall, window and server rack"
+    },
+    "entranceArrived": {
+      "id": "entranceArrived",
+      "blenderCamera": "Camera_EntranceArrived",
+      "position": [
+        1.4,
+        1.48,
+        2.92
+      ],
+      "target": [
+        0.08,
+        1.05,
+        0.05
+      ],
+      "blenderPosition": [
+        1.4,
+        -2.92,
+        1.48
+      ],
+      "blenderTarget": [
+        0.08,
+        -0.05,
+        1.05
+      ],
+      "fov": 42.0,
+      "lensMm": 25.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.25,
+      "intermediateWaypoints": [
+        [
+          1.51,
+          1.45,
+          3.68
+        ]
+      ],
+      "allowedDestinations": [
+        "entrance",
+        "overview",
+        "workstation",
+        "infrastructure",
+        "achievements",
+        "bookshelf",
+        "research",
+        "window"
+      ],
+      "allowOrbit": true,
+      "notes": "Post-door-entry hero framing clear of open +92 deg door leaf"
+    },
+    "overview": {
+      "id": "overview",
+      "blenderCamera": "Camera_Overview",
+      "position": [
+        2.52,
+        2.12,
+        3.48
+      ],
+      "target": [
+        -0.1,
+        0.94,
+        0.35
+      ],
+      "blenderPosition": [
+        2.52,
+        -3.48,
+        2.12
+      ],
+      "blenderTarget": [
+        -0.1,
+        -0.35,
+        0.94
+      ],
+      "fov": 46.0,
+      "lensMm": 23.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.05,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "entrance",
+        "workstation",
+        "macbook",
+        "studioDisplay",
+        "infrastructure",
+        "achievements",
+        "bookshelf",
+        "research",
+        "photoFrame",
+        "window"
+      ],
+      "allowOrbit": true,
+      "notes": "Elevated corner overview covering full 5.6x4.6m laboratory"
+    },
+    "workstation": {
+      "id": "workstation",
+      "blenderCamera": "Camera_Workstation",
+      "position": [
+        1.92,
+        1.44,
+        2.42
+      ],
+      "target": [
+        -0.08,
+        0.88,
+        -0.04
+      ],
+      "blenderPosition": [
+        1.92,
+        -2.42,
+        1.44
+      ],
+      "blenderTarget": [
+        -0.08,
+        0.04,
+        0.88
+      ],
+      "fov": 31.42,
+      "lensMm": 36.0,
+      "near": 0.02,
+      "far": 100.0,
+      "transitionDuration": 1.0,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "overview",
+        "macbook",
+        "studioDisplay",
+        "front",
+        "infrastructure",
+        "window"
+      ],
+      "allowOrbit": true,
+      "notes": "Hero 3/4 workstation focus preserving vertically stacked dual displays"
+    },
+    "front": {
+      "id": "front",
+      "blenderCamera": "Camera_WorkstationFront",
+      "position": [
+        0.0,
+        1.12,
+        1.04
+      ],
+      "target": [
+        0.0,
+        0.96,
+        -0.0
+      ],
+      "blenderPosition": [
+        0.0,
+        -1.04,
+        1.12
+      ],
+      "blenderTarget": [
+        0.0,
+        0.0,
+        0.96
+      ],
+      "fov": 35.12,
+      "lensMm": 32.0,
+      "near": 0.02,
+      "far": 100.0,
+      "transitionDuration": 0.95,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "overview",
+        "workstation",
+        "macbook",
+        "studioDisplay"
+      ],
+      "allowOrbit": true,
+      "notes": "Centered orthographic-feel front desk alignment"
+    },
+    "macbook": {
+      "id": "macbook",
+      "blenderCamera": "Camera_MacBook",
+      "position": [
+        0.0,
+        1.05,
+        0.78
+      ],
+      "target": [
+        0.0,
+        0.87,
+        0.04
+      ],
+      "blenderPosition": [
+        0.0,
+        -0.78,
+        1.05
+      ],
+      "blenderTarget": [
+        0.0,
+        -0.04,
+        0.87
+      ],
+      "fov": 31.0,
+      "lensMm": 50.0,
+      "near": 0.02,
+      "far": 100.0,
+      "transitionDuration": 0.95,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "workstation",
+        "studioDisplay",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Focused SefaOS MacBook Pro 16-inch interaction view"
+    },
+    "studioDisplay": {
+      "id": "studioDisplay",
+      "blenderCamera": "Camera_StudioDisplay",
+      "position": [
+        0.0,
+        1.16,
+        0.82
+      ],
+      "target": [
+        0.0,
+        1.17,
+        -0.12
+      ],
+      "blenderPosition": [
+        0.0,
+        -0.82,
+        1.16
+      ],
+      "blenderTarget": [
+        0.0,
+        0.12,
+        1.17
+      ],
+      "fov": 33.0,
+      "lensMm": 50.0,
+      "near": 0.02,
+      "far": 100.0,
+      "transitionDuration": 0.95,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "workstation",
+        "macbook",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Focused SefaOS 27-inch Studio Display engineering canvas"
+    },
+    "infrastructure": {
+      "id": "infrastructure",
+      "blenderCamera": "Camera_Infrastructure",
+      "position": [
+        1.42,
+        0.96,
+        1.72
+      ],
+      "target": [
+        2.06,
+        0.5,
+        -0.24
+      ],
+      "blenderPosition": [
+        1.42,
+        -1.72,
+        0.96
+      ],
+      "blenderTarget": [
+        2.06,
+        0.24,
+        0.5
+      ],
+      "fov": 31.42,
+      "lensMm": 36.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.05,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "serverRackDetail",
+        "overview",
+        "workstation",
+        "bookshelf"
+      ],
+      "allowOrbit": true,
+      "notes": "15U homelab server rack overview framing full glass door swing"
+    },
+    "serverRackDetail": {
+      "id": "serverRackDetail",
+      "blenderCamera": "Camera_ServerRackDetail",
+      "position": [
+        1.88,
+        0.62,
+        0.78
+      ],
+      "target": [
+        2.06,
+        0.54,
+        -0.24
+      ],
+      "blenderPosition": [
+        1.88,
+        -0.78,
+        0.62
+      ],
+      "blenderTarget": [
+        2.06,
+        0.24,
+        0.54
+      ],
+      "fov": 24.83,
+      "lensMm": 46.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.85,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "infrastructure",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Macro close-up on 2U compute nodes, switch, patch panel and status LEDs"
+    },
+    "achievements": {
+      "id": "achievements",
+      "blenderCamera": "Camera_Achievements",
+      "position": [
+        -0.85,
+        1.5,
+        1.08
+      ],
+      "target": [
+        -0.85,
+        1.52,
+        3.8
+      ],
+      "blenderPosition": [
+        -0.85,
+        -1.08,
+        1.5
+      ],
+      "blenderTarget": [
+        -0.85,
+        -3.8,
+        1.52
+      ],
+      "fov": 37.3,
+      "lensMm": 30.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.1,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "achievement_01",
+        "achievement_02",
+        "achievement_03",
+        "achievement_04",
+        "achievement_05",
+        "overview",
+        "entrance"
+      ],
+      "allowOrbit": true,
+      "notes": "South gallery wall framing all 5 curated achievement frames"
+    },
+    "achievement_01": {
+      "id": "achievement_01",
+      "blenderCamera": "Camera_Achievement_01",
+      "position": [
+        0.27,
+        1.6,
+        2.46
+      ],
+      "target": [
+        0.27,
+        1.6,
+        3.821
+      ],
+      "blenderPosition": [
+        0.27,
+        -2.46,
+        1.6
+      ],
+      "blenderTarget": [
+        0.27,
+        -3.821,
+        1.6
+      ],
+      "fov": 33.17,
+      "lensMm": 34.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.8,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "achievements",
+        "achievement_02",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Individual focus on Achievement Frame 01 (UIU Academic Foundation)"
+    },
+    "achievement_02": {
+      "id": "achievement_02",
+      "blenderCamera": "Camera_Achievement_02",
+      "position": [
+        -0.28,
+        1.44,
+        2.46
+      ],
+      "target": [
+        -0.28,
+        1.44,
+        3.821
+      ],
+      "blenderPosition": [
+        -0.28,
+        -2.46,
+        1.44
+      ],
+      "blenderTarget": [
+        -0.28,
+        -3.821,
+        1.44
+      ],
+      "fov": 33.17,
+      "lensMm": 34.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.8,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "achievements",
+        "achievement_01",
+        "achievement_03",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Individual focus on Achievement Frame 02 (Systems Engineering)"
+    },
+    "achievement_03": {
+      "id": "achievement_03",
+      "blenderCamera": "Camera_Achievement_03",
+      "position": [
+        -0.85,
+        1.56,
+        2.46
+      ],
+      "target": [
+        -0.85,
+        1.56,
+        3.821
+      ],
+      "blenderPosition": [
+        -0.85,
+        -2.46,
+        1.56
+      ],
+      "blenderTarget": [
+        -0.85,
+        -3.821,
+        1.56
+      ],
+      "fov": 33.17,
+      "lensMm": 34.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.8,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "achievements",
+        "achievement_02",
+        "achievement_04",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Individual focus on Achievement Frame 03 (QuickMunch Infrastructure)"
+    },
+    "achievement_04": {
+      "id": "achievement_04",
+      "blenderCamera": "Camera_Achievement_04",
+      "position": [
+        -1.42,
+        1.44,
+        2.46
+      ],
+      "target": [
+        -1.42,
+        1.44,
+        3.821
+      ],
+      "blenderPosition": [
+        -1.42,
+        -2.46,
+        1.44
+      ],
+      "blenderTarget": [
+        -1.42,
+        -3.821,
+        1.44
+      ],
+      "fov": 33.17,
+      "lensMm": 34.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.8,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "achievements",
+        "achievement_03",
+        "achievement_05",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Individual focus on Achievement Frame 04 (Applied AI / NLP Research)"
+    },
+    "achievement_05": {
+      "id": "achievement_05",
+      "blenderCamera": "Camera_Achievement_05",
+      "position": [
+        -1.97,
+        1.6,
+        2.46
+      ],
+      "target": [
+        -1.97,
+        1.6,
+        3.821
+      ],
+      "blenderPosition": [
+        -1.97,
+        -2.46,
+        1.6
+      ],
+      "blenderTarget": [
+        -1.97,
+        -3.821,
+        1.6
+      ],
+      "fov": 33.17,
+      "lensMm": 34.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.8,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "achievements",
+        "achievement_04",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Individual focus on Achievement Frame 05 (Future Verified Archive)"
+    },
+    "bookshelf": {
+      "id": "bookshelf",
+      "blenderCamera": "Camera_Bookshelf",
+      "position": [
+        0.56,
+        1.62,
+        0.95
+      ],
+      "target": [
+        2.95,
+        1.62,
+        0.95
+      ],
+      "blenderPosition": [
+        0.56,
+        -0.95,
+        1.62
+      ],
+      "blenderTarget": [
+        2.95,
+        -0.95,
+        1.62
+      ],
+      "fov": 37.3,
+      "lensMm": 30.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.05,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "featuredBook",
+        "photoFrame",
+        "overview",
+        "infrastructure",
+        "research"
+      ],
+      "allowOrbit": true,
+      "notes": "East wall floating walnut technical library"
+    },
+    "featuredBook": {
+      "id": "featuredBook",
+      "blenderCamera": "Camera_FeaturedBook",
+      "position": [
+        1.92,
+        1.5,
+        0.78
+      ],
+      "target": [
+        2.78,
+        1.48,
+        0.76
+      ],
+      "blenderPosition": [
+        1.92,
+        -0.78,
+        1.5
+      ],
+      "blenderTarget": [
+        2.78,
+        -0.76,
+        1.48
+      ],
+      "fov": 29.84,
+      "lensMm": 38.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.85,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "bookshelf",
+        "photoFrame",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Close-up inspection of pulled featured engineering books"
+    },
+    "research": {
+      "id": "research",
+      "blenderCamera": "Camera_Research",
+      "position": [
+        0.86,
+        1.28,
+        2.62
+      ],
+      "target": [
+        2.8,
+        1.24,
+        2.62
+      ],
+      "blenderPosition": [
+        0.86,
+        -2.62,
+        1.28
+      ],
+      "blenderTarget": [
+        2.8,
+        -2.62,
+        1.24
+      ],
+      "fov": 37.3,
+      "lensMm": 30.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.05,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "researchTablet",
+        "overview",
+        "bookshelf",
+        "entrance"
+      ],
+      "allowOrbit": true,
+      "notes": "South-East UIU NLP research board and desk nook"
+    },
+    "researchTablet": {
+      "id": "researchTablet",
+      "blenderCamera": "Camera_ResearchTablet",
+      "position": [
+        2.26,
+        1.04,
+        3.02
+      ],
+      "target": [
+        2.805,
+        0.836,
+        2.859
+      ],
+      "blenderPosition": [
+        2.26,
+        -3.02,
+        1.04
+      ],
+      "blenderTarget": [
+        2.805,
+        -2.859,
+        0.836
+      ],
+      "fov": 22.04,
+      "lensMm": 52.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.85,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "research",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Focused ergonomic angle on Research Tablet hypothesis tracker"
+    },
+    "photoFrame": {
+      "id": "photoFrame",
+      "blenderCamera": "Camera_PhotoFrame",
+      "position": [
+        2.3,
+        1.46,
+        1.26
+      ],
+      "target": [
+        2.9,
+        1.44,
+        1.26
+      ],
+      "blenderPosition": [
+        2.3,
+        -1.26,
+        1.46
+      ],
+      "blenderTarget": [
+        2.9,
+        -1.26,
+        1.44
+      ],
+      "fov": 20.86,
+      "lensMm": 55.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 0.9,
+      "intermediateWaypoints": [],
+      "allowedDestinations": [
+        "bookshelf",
+        "overview"
+      ],
+      "allowOrbit": false,
+      "notes": "Bookshelf Shelf 2 personal framed photograph close-up"
+    },
+    "window": {
+      "id": "window",
+      "blenderCamera": "Camera_Window",
+      "position": [
+        0.35,
+        1.42,
+        1.55
+      ],
+      "target": [
+        -2.55,
+        1.42,
+        1.5
+      ],
+      "blenderPosition": [
+        0.35,
+        -1.55,
+        1.42
+      ],
+      "blenderTarget": [
+        -2.55,
+        -1.5,
+        1.42
+      ],
+      "fov": 39.76,
+      "lensMm": 28.0,
+      "near": 0.05,
+      "far": 90.0,
+      "transitionDuration": 1.05,
+      "intermediateWaypoints": [
+        [
+          0.25,
+          1.48,
+          1.95
+        ]
+      ],
+      "allowedDestinations": [
+        "overview",
+        "workstation",
+        "entrance"
+      ],
+      "allowOrbit": true,
+      "notes": "West panoramic black-mullion window and metropolitan skyline"
+    }
+  }
+}

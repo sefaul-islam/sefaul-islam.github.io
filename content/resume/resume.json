@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "pdfAvailable": true,
+  "pdfPath": "/resume/Muhammad_Sefaul_Islam_Resume.pdf",
+  "previewImage": "/resume/resume-preview.webp",
+  "expectedPath": "public/resume/Muhammad_Sefaul_Islam_Resume.pdf",
+  "statusMessage": "Verified 1-page PDF résumé available for inline preview, browser viewing, and direct download.",
+  "structuredSummary": {
+    "name": "Muhammad Sefaul Islam",
+    "headline": "Backend Software Engineer | Cloud & DevOps · B.Sc. CSE (UIU, Expected Feb 2027)",
+    "education": [
+      {
+        "institution": "United International University (UIU), Dhaka, Bangladesh",
+        "degree": "B.Sc. in Computer Science & Engineering",
+        "timeline": "Expected February 2027",
+        "notes": "Ongoing undergraduate research investigating numerical hallucinations in quantized open-weight language models on financial documents."
+      },
+      {
+        "institution": "Hazera Taju Degree College",
+        "degree": "Higher Secondary Certificate (HSC) — GPA: 5.00/5.00",
+        "timeline": "2021",
+        "notes": "Verified from owner-supplied résumé PDF."
+      }
+    ],
+    "selectedProjects": [
+      {
+        "name": "QuickMunch – Food Delivery Platform",
+        "stack": "Java, Spring Boot, PostgreSQL, RabbitMQ, Redis, Keycloak, AWS, Kubernetes",
+        "highlights": [
+          "Built independently deployable food delivery microservices with service-owned databases, an API gateway, and asynchronous RabbitMQ messaging.",
+          "Implemented OAuth 2.0/JWT, role-based access, service-to-service authentication, Redis caching, and transactional outbox messaging.",
+          "Deployed on AWS using Terraform, k3s, RDS, S3, and CloudFront; automated CI/CD and Argo CD across separate application, infrastructure, and GitOps repositories."
+        ]
+      },
+      {
+        "name": "DevConnect Pro – Developer Social Platform",
+        "stack": "React, FastAPI, PostgreSQL, Redis, Docker, Terraform, k3s, Argo CD",
+        "highlights": [
+          "Built and deployed a 10-component microservices platform for authentication, users, posts, interactions, analytics, and background processing.",
+          "Automated AWS provisioning, container builds, vulnerability scanning, and GitOps deployments using Terraform, GitHub Actions, Docker, Trivy, and Argo CD.",
+          "Configured Prometheus, Grafana, and Loki for metrics, centralized logging, and monitoring."
+        ]
+      },
+      {
+        "name": "SocialStream – Social Media & Collaboration Platform",
+        "stack": "React, Spring Boot, MySQL, MongoDB, Redis, WebSockets, FastAPI",
+        "highlights": [
+          "Built a full-stack social platform with JWT, REST APIs, and real-time collaborative media rooms using WebSocket/STOMP.",
+          "Integrated a FastAPI recommendation service using Truncated SVD, Cloudinary media storage, and Docker Compose."
+        ]
+      },
+      {
+        "name": "SefaOS – Interactive 3D Developer Portfolio",
+        "stack": "React, TypeScript, Three.js, React Three Fiber, Blender, Vite",
+        "highlights": [
+          "Built an immersive 3D laboratory with 360-degree navigation, cinematic entrance, interactive displays, and ambient audio.",
+          "Developed a macOS-inspired Liquid Glass desktop with portfolio apps, an interactive terminal, and resume access.",
+          "Optimized asset delivery and GPU rendering using modular GLB assets, KTX2 compression, baked lighting, draw-call batching, and demand-based rendering."
+        ]
+      }
+    ],
+    "experienceNote": "Verified 1-page résumé PDF supplied by Muhammad Sefaul Islam."
+  }
+}

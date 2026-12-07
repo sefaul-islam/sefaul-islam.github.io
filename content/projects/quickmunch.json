@@ -1,0 +1,310 @@
+{
+  "id": "quickmunch",
+  "title": "QuickMunch",
+  "subtitle": "Cloud-Native Food Delivery Microservices Platform & Three-Repository GitOps Architecture",
+  "category": "Distributed Systems · Cloud & GitOps",
+  "status": "Active Flagship Project (Core Platform Implemented; Payment & Delivery Services Planned)",
+  "availabilityNote": "Reproducible AWS Terraform + k3s/Argo CD deployment architecture verified in repositories; not claimed to be serving continuous live production traffic.",
+  "featured": true,
+  "repositories": [
+    {
+      "name": "QuickMunch",
+      "role": "Application Microservices, React 19 SPA & CI/CD Workflows",
+      "url": "https://github.com/sefaul-islam/QuickMunch"
+    },
+    {
+      "name": "QuickMunch_Infrastructure",
+      "role": "Terraform AWS VPC, EC2 k3s, RDS PostgreSQL 17, S3/CloudFront & SSM",
+      "url": "https://github.com/sefaul-islam/QuickMunch_Infrastructure"
+    },
+    {
+      "name": "QuickMunch-GitOps",
+      "role": "Argo CD App-of-Apps, Kustomize Overlays, ESO & Keycloak Realm Sync",
+      "url": "https://github.com/sefaul-islam/QuickMunch-GitOps"
+    }
+  ],
+  "overview": "QuickMunch is an end-to-end distributed food delivery platform separating application code, Terraform cloud infrastructure, and Kubernetes GitOps manifests into three repositories. It implements five deployable Spring Boot microservices, a React 19 TypeScript SPA, centralized Keycloak 26 OIDC/RBAC identity, Redis caching, RabbitMQ eventing, a transactional outbox in restaurant_service, direct-to-S3 presigned uploads, and automated GitHub Actions to Argo CD delivery.",
+  "problem": "Most student full-stack applications couple UI, API, database, secrets, and manual server setup into a single deployment unit. QuickMunch was built to practice real production boundaries: independent service schemas, secretless CI/CD via GitHub OIDC and AWS SSM, durable domain event publishing, and declarative cluster reconciliation.",
+  "stack": [
+    "Java 21",
+    "Spring Boot 4",
+    "Spring Cloud Gateway (WebMVC)",
+    "React 19",
+    "TypeScript",
+    "PostgreSQL 17 (RDS + Flyway)",
+    "Redis 7",
+    "RabbitMQ 4",
+    "Keycloak 26",
+    "AWS (EC2, RDS, S3, CloudFront OAC, SSM, OIDC)",
+    "Terraform",
+    "Kubernetes (k3s)",
+    "Argo CD",
+    "External Secrets Operator",
+    "GitHub Actions"
+  ],
+  "architecturalDecisions": [
+    {
+      "title": "Three-Repository Security & Blast-Radius Separation",
+      "detail": "Application CI in QuickMunch never touches Terraform state; it pushes immutable sha-<7char> Docker images and bumps Kustomize tags in QuickMunch-GitOps using a narrowly scoped PAT, while Argo CD reconciles k3s declaratively."
+    },
+    {
+      "title": "Static SPA & Direct Media Uploads Offloaded to S3 + CloudFront OAC",
+      "detail": "quickmunch-client deploys straight to a private S3 bucket fronted by CloudFront OAC with a spa_rewrite edge function, and restaurant_service issues 5-minute presigned S3 PUT URLs so image bytes bypass the k3s cluster completely."
+    },
+    {
+      "title": "Database-per-Service on Private AWS RDS PostgreSQL 17",
+      "detail": "Four isolated logical databases (quickmunchdb, quickmunch_restaurants, quickmunch_orders, keycloakdb) run inside private dual-AZ subnets (TLS required), managed via versioned Flyway V1__init.sql migrations and Hibernate ddl-auto: validate."
+    },
+    {
+      "title": "Dual-Endpoint Keycloak Validation & Automated Realm Sync",
+      "detail": "Services verify JWT issuers against the public HTTPS issuer URL while fetching signing keys and OAuth2 client_credentials tokens over fast internal cluster DNS. A keycloak-config-cli Argo CD PostSync Job idempotently reconciles the quickmunch realm."
+    },
+    {
+      "title": "Transactional Outbox in restaurant_service",
+      "detail": "Restaurant application events (SUBMITTED, APPROVED, REJECTED) are persisted inside the same local PostgreSQL transaction (Propagation.MANDATORY), published post-commit via @TransactionalEventListener(AFTER_COMMIT), and retried every 30 s by a scheduled relay."
+    }
+  ],
+  "implementationHighlights": [
+    "api-gateway (:8090): Spring Cloud Gateway WebMVC routing /api/users/**, /api/restaurants/**, /api/restaurant-applications/**, /api/admin/restaurant-applications/**, and /api/orders/** with centralized JWT verification and CORS.",
+    "restaurant_service (:8082): RedisCacheManager TTLs (30 min for restaurants & categories; 15 min for restaurant_foods & restaurant_food) with @CacheEvict on mutations, AWS S3 presigned URLs, Keycloak Admin REST role promotion, and OutboxEventService.",
+    "order_service (:8083): Cart validation against live restaurant/food availability via OAuth2 client_credentials RestClient calls, atomic order persistence + cart clearing, and RabbitMQ publishing to order.exchange.",
+    "notification_service (:8084): RabbitMQ consumer sending SMTP confirmation emails on order.created (status update & cancellation listeners currently log events pending email template completion).",
+    "Multi-stage jlink Alpine 3.21 Dockerfiles producing lean non-root JVM runtime images with Spring Actuator liveness/readiness probes."
+  ],
+  "challenges": [
+    "Avoiding split-brain between public HTTPS Keycloak issuer claims (needed by browsers) and low-latency internal Kubernetes DNS for JWKS and token endpoints.",
+    "Ensuring zero plaintext secrets in Git while keeping Terraform reproducible: Terraform creates SSM SecureString placeholders with lifecycle ignore_changes, populated out-of-band and synced into Kubernetes by External Secrets Operator.",
+    "Designing an ordered GitOps bootstrap where namespaces, cert-manager ClusterIssuer, ESO ClusterSecretStore, data services, and Spring workloads start cleanly via Argo CD Sync Waves (-3 to 0)."
+  ],
+  "tradeoffs": [
+    "Single EC2 t3a.large k3s node & single-AZ db.t4g.micro RDS keep student AWS experimentation affordable rather than provisioning multi-node EKS HA.",
+    "OutboxEventService currently provides at-least-once delivery without a distributed lock (ShedLock / SKIP LOCKED), which is explicitly tracked before horizontal replica scaling.",
+    "order_service publishes to RabbitMQ directly after order persistence rather than sharing an outbox table, whereas restaurant_service implements the full transactional outbox."
+  ],
+  "deploymentApproach": "Terraform provisions AWS networking, private RDS, private S3/CloudFront, IAM/OIDC, SSM skeletons, and EC2 user_data bootstrapping k3s + Helm + ESO + cert-manager + Argo CD. GitHub Actions runs path-filtered Maven tests, builds multi-stage Docker images, updates QuickMunch-GitOps image tags, and lets Argo CD roll out updates. Frontend CI assumes an AWS IAM role via GitHub OIDC to sync S3 and invalidate CloudFront.",
+  "limitations": [
+    "payment_service is currently a Spring Boot scaffold only (excluded from prod overlay; SSLCommerz hosted checkout & IPN validation planned).",
+    "delivery-service and live delivery tracking are planned roadmap items.",
+    "notification_service sends email for order.created; order.status.updated and order.cancelled handlers currently log events with TODO markers.",
+    "No consumer exists yet for restaurant.exchange events, and Redis auth / gateway rate limiting / observability stack remain on the roadmap."
+  ],
+  "lessonsLearned": [
+    "Separating infrastructure provisioning (Terraform) from workload reconciliation (Argo CD GitOps) dramatically simplifies iteration and limits CI credential blast radius.",
+    "Working through real OIDC issuer vs. internal JWKS routing, S3 CORS presigned uploads, and Flyway + ddl-auto:validate taught far more than local tutorials.",
+    "Documenting known gaps honestly (single-node k3s, outbox lock requirements, scaffolded payment service) is essential to responsible engineering."
+  ],
+  "architecture": {
+    "views": [
+      { "id": "application", "label": "Application Architecture", "description": "Core SPA, API Gateway, 5 implemented Spring Boot microservices, Keycloak 26, and data stores." },
+      { "id": "request-flow", "label": "Request Flow", "description": "Browser HTTPS request routed through Traefik, API Gateway, Redis cache, and PostgreSQL." },
+      { "id": "event-driven", "label": "Event-Driven Architecture", "description": "RabbitMQ order.exchange notifications and restaurant_service transactional outbox relay." },
+      { "id": "auth-flow", "label": "Authentication Flow", "description": "Keycloak 26 OIDC PKCE browser login, JWT gateway verification, and OAuth2 client_credentials." },
+      { "id": "infrastructure", "label": "AWS & k3s Topology", "description": "Private S3 + CloudFront OAC, EC2 k3s public subnet, private RDS PostgreSQL 17, and AWS SSM/ESO." },
+      { "id": "gitops", "label": "CI/CD & GitOps Lifecycle", "description": "GitHub Actions path-filtered build → Docker Hub → QuickMunch-GitOps tag bump → Argo CD Sync Waves." }
+    ],
+    "components": [
+      {
+        "id": "client",
+        "name": "React 19 SPA (quickmunch-client)",
+        "layer": "Edge / Client",
+        "x": 70,
+        "y": 55,
+        "responsibility": "Customer, Restaurant Owner, Delivery, and Admin dashboards with Keycloak PKCE (S256) memory-only tokens and direct S3 presigned media uploads.",
+        "dependencies": ["api-gateway", "keycloak", "cloudfront-s3"],
+        "communication": "HTTPS REST (Axios Bearer interceptor), OIDC Authorization Code + PKCE, direct HTTPS PUT to S3",
+        "dataOwnership": "Client query cache (TanStack Query v5) and in-memory access tokens only",
+        "auth": "Public OIDC client quickmunch-client (PKCE S256, Direct Access Grants disabled)",
+        "reliability": "Static assets served globally via CloudFront OAC with spa_rewrite function; decoupled from k3s pod restarts",
+        "sourceFiles": [
+          { "label": "quickmunch-client/", "url": "https://github.com/sefaul-islam/QuickMunch/tree/main/quickmunch-client" },
+          { "label": "docs/AUTHENTICATION.md", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/docs/AUTHENTICATION.md" }
+        ]
+      },
+      {
+        "id": "api-gateway",
+        "name": "API Gateway (:8090)",
+        "layer": "Ingress / Gateway",
+        "x": 290,
+        "y": 55,
+        "responsibility": "Single HTTP entry point behind Traefik Ingress; routes /api/users/**, /api/restaurants/**, /api/restaurant-applications/**, and /api/orders/** with centralized CORS and JWT validation.",
+        "dependencies": ["keycloak", "user-service", "restaurant-service", "order-service"],
+        "communication": "Spring Cloud Gateway Server WebMVC proxying over ClusterIP DNS",
+        "dataOwnership": "Stateless",
+        "auth": "Spring Security OAuth2 Resource Server verifying JWTs against public issuer + internal JWKS",
+        "reliability": "Actuator liveness/readiness probes; rate limiting tracked on roadmap",
+        "sourceFiles": [
+          { "label": "api-gateway/application.yaml", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/api-gateway/src/main/resources/application.yaml" },
+          { "label": "SecurityConfig.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/api-gateway/src/main/java/org/example/apigateway/config/SecurityConfig.java" }
+        ]
+      },
+      {
+        "id": "keycloak",
+        "name": "Keycloak 26 (:8080)",
+        "layer": "Identity",
+        "x": 540,
+        "y": 55,
+        "responsibility": "Centralized OIDC/OAuth2 Identity Provider managing realm quickmunch, roles (CUSTOMER, RESTAURANT_OWNER, DELIVERY_MAN, ADMIN), and service-account clients.",
+        "dependencies": ["rds-postgres"],
+        "communication": "Public HTTPS login/issuer via Traefik; internal ClusterIP JWKS & token endpoints; reconciled by keycloak-config-cli PostSync Job",
+        "dataOwnership": "keycloakdb (PostgreSQL 17, Liquibase-managed)",
+        "auth": "Issues RS256 JWTs and validates client_credentials grants",
+        "reliability": "Management health probes on port 9000; declarative realm config via ConfigMap + ESO secret injection",
+        "sourceFiles": [
+          { "label": "keycloak/deployment.yaml", "url": "https://github.com/sefaul-islam/QuickMunch-GitOps/blob/main/data-services/keycloak/deployment.yaml" },
+          { "label": "keycloak/config-job.yaml", "url": "https://github.com/sefaul-islam/QuickMunch-GitOps/blob/main/data-services/keycloak/config-job.yaml" }
+        ]
+      },
+      {
+        "id": "user-service",
+        "name": "User Service (:8081)",
+        "layer": "Microservice",
+        "x": 110,
+        "y": 190,
+        "responsibility": "Just-in-time user provisioning from Keycloak JWT claims (UserSyncService), profiles, role records, and delivery addresses.",
+        "dependencies": ["rds-postgres", "keycloak"],
+        "communication": "Internal REST behind API Gateway; called by order_service for user validation",
+        "dataOwnership": "quickmunchdb (Flyway V1__init.sql + ddl-auto: validate)",
+        "auth": "KeycloakJwtAuthenticationConverter mapping realm_access.roles to ROLE_*",
+        "reliability": "Isolated DB credentials via ESO; Actuator liveness/readiness probes",
+        "sourceFiles": [
+          { "label": "user_service/", "url": "https://github.com/sefaul-islam/QuickMunch/tree/main/user_service" },
+          { "label": "V1__init.sql", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/user_service/src/main/resources/db/migration/V1__init.sql" }
+        ]
+      },
+      {
+        "id": "restaurant-service",
+        "name": "Restaurant Service (:8082)",
+        "layer": "Microservice",
+        "x": 320,
+        "y": 190,
+        "responsibility": "Restaurant/menu/category CRUD, Redis read caching (15–30 min TTLs), 5-min S3 presigned upload URLs, owner application workflow, Keycloak role grant, and Transactional Outbox.",
+        "dependencies": ["rds-postgres", "redis", "rabbitmq", "cloudfront-s3", "keycloak"],
+        "communication": "REST via Gateway; OAuth2 client_credentials to Keycloak Admin API; scheduled outbox publish to restaurant.exchange",
+        "dataOwnership": "quickmunch_restaurants (restaurants, categories, food_items, restaurant_applications, outbox_events)",
+        "auth": "RBAC via Keycloak JWT + confidential service client with realm-management permissions",
+        "reliability": "OutboxEventService persists events inside business transaction (Propagation.MANDATORY) + 30 s relay retries (at-least-once; distributed lock planned before scaling)",
+        "sourceFiles": [
+          { "label": "OutboxEventService.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/restaurant_service/src/main/java/com/example/restaurant_service/service/OutboxEventService.java" },
+          { "label": "RedisConfig.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/restaurant_service/src/main/java/com/example/restaurant_service/config/RedisConfig.java" },
+          { "label": "RestaurantService.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/restaurant_service/src/main/java/com/example/restaurant_service/service/RestaurantService.java" }
+        ]
+      },
+      {
+        "id": "order-service",
+        "name": "Order Service (:8083)",
+        "layer": "Microservice",
+        "x": 540,
+        "y": 190,
+        "responsibility": "Shopping cart management, authoritative menu price verification, order lifecycle state machine (PENDING → DELIVERED / CANCELLED), and RabbitMQ order event publishing.",
+        "dependencies": ["rds-postgres", "user-service", "restaurant-service", "rabbitmq"],
+        "communication": "Synchronous OAuth2 client_credentials RestClient to user_service & restaurant_service; AMQP publish to order.exchange",
+        "dataOwnership": "quickmunch_orders (carts, cart_items, orders, order_items)",
+        "auth": "@PreAuthorize role guards + confidential order-service OAuth2 client",
+        "reliability": "Atomic saveOrderAndClearCart transaction; explicit RestClient timeouts/circuit breakers noted on roadmap",
+        "sourceFiles": [
+          { "label": "OrderService.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/order_service/src/main/java/com/example/order_service/service/OrderService.java" },
+          { "label": "V1__init.sql", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/order_service/src/main/resources/db/migration/V1__init.sql" }
+        ]
+      },
+      {
+        "id": "notification-service",
+        "name": "Notification Service (:8084)",
+        "layer": "Async Consumer",
+        "x": 745,
+        "y": 190,
+        "responsibility": "Consumes order-created, order-status-updated, and order-cancelled queues from RabbitMQ; sends SMTP confirmation email on order creation.",
+        "dependencies": ["rabbitmq"],
+        "communication": "AMQP @RabbitListener + SMTP (JavaMailSender)",
+        "dataOwnership": "Stateless consumer",
+        "auth": "RabbitMQ & SMTP credentials injected via ESO Kubernetes Secret",
+        "reliability": "order.created sends email; status-updated & cancelled listeners currently log events pending full email templates and DLQ setup",
+        "sourceFiles": [
+          { "label": "OrderEventListener.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/notification_service/src/main/java/com/example/notification_service/listener/OrderEventListener.java" },
+          { "label": "NotificationService.java", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/notification_service/src/main/java/com/example/notification_service/service/NotificationService.java" }
+        ]
+      },
+      {
+        "id": "redis",
+        "name": "Redis 7 (:6379)",
+        "layer": "Cache",
+        "x": 110,
+        "y": 325,
+        "responsibility": "In-cluster read cache for restaurant_service (restaurants/categories 30 m TTL, food items 15 m TTL, JSON serialized).",
+        "dependencies": [],
+        "communication": "TCP :6379 internal ClusterIP",
+        "dataOwnership": "Ephemeral cache (128 MB maxmemory cap in k3s manifest)",
+        "auth": "Cluster-internal network isolation (Redis AUTH listed on roadmap)",
+        "reliability": "Cache-aside pattern — cache misses fall back cleanly to PostgreSQL",
+        "sourceFiles": [
+          { "label": "data-services/redis.yaml", "url": "https://github.com/sefaul-islam/QuickMunch-GitOps/blob/main/data-services/redis.yaml" }
+        ]
+      },
+      {
+        "id": "rds-postgres",
+        "name": "AWS RDS PostgreSQL 17",
+        "layer": "Persistence",
+        "x": 320,
+        "y": 325,
+        "responsibility": "Private dual-AZ subnet PostgreSQL 17 instance hosting 4 isolated logical databases (quickmunchdb, quickmunch_restaurants, quickmunch_orders, keycloakdb).",
+        "dependencies": [],
+        "communication": "TLS-enforced PostgreSQL (:5432, ?sslmode=require), Security Group restricted exclusively to EC2 k3s node",
+        "dataOwnership": "Authoritative relational state for all backend services & Keycloak",
+        "auth": "Per-service credentials stored in AWS SSM SecureString & synced by ESO",
+        "reliability": "Encrypted gp3 storage, 7-day automated backups, publicly_accessible = false",
+        "sourceFiles": [
+          { "label": "terraform/modules/database/main.tf", "url": "https://github.com/sefaul-islam/QuickMunch_Infrastructure/blob/main/terraform/modules/database/main.tf" }
+        ]
+      },
+      {
+        "id": "rabbitmq",
+        "name": "RabbitMQ 4 (:5672)",
+        "layer": "Messaging",
+        "x": 540,
+        "y": 325,
+        "responsibility": "StatefulSet message broker routing order.exchange events to notification_service and restaurant.exchange outbox events.",
+        "dependencies": [],
+        "communication": "AMQP (:5672) with TCP readiness probes & 2 GiB PVC",
+        "dataOwnership": "Durable queues on persistent volume",
+        "auth": "Credentials provisioned via AWS SSM / ESO",
+        "reliability": "Decouples order/restaurant writes from slow SMTP delivery; DLQ & retry queues planned",
+        "sourceFiles": [
+          { "label": "data-services/rabbitmq.yaml", "url": "https://github.com/sefaul-islam/QuickMunch-GitOps/blob/main/data-services/rabbitmq.yaml" }
+        ]
+      },
+      {
+        "id": "cloudfront-s3",
+        "name": "AWS S3 + CloudFront OAC",
+        "layer": "Edge & Storage",
+        "x": 745,
+        "y": 325,
+        "responsibility": "Two private AES-256 S3 buckets (frontend SPA & restaurant media) fronted by signed CloudFront Origin Access Control distributions.",
+        "dependencies": [],
+        "communication": "HTTPS OAC reads; direct browser presigned PUT uploads to media bucket",
+        "dataOwnership": "Static SPA bundle and restaurant/application uploaded images",
+        "auth": "BlockPublicAccess enabled; GitHub OIDC deploy role for frontend; EC2 IAM role signs media PUT URLs",
+        "reliability": "Edge-cached static delivery with zero cluster compute overhead",
+        "sourceFiles": [
+          { "label": "terraform/modules/cdn/main.tf", "url": "https://github.com/sefaul-islam/QuickMunch_Infrastructure/blob/main/terraform/modules/cdn/main.tf" },
+          { "label": "terraform/modules/storage/main.tf", "url": "https://github.com/sefaul-islam/QuickMunch_Infrastructure/blob/main/terraform/modules/storage/main.tf" }
+        ]
+      },
+      {
+        "id": "gitops-plane",
+        "name": "Terraform + GitHub Actions + Argo CD",
+        "layer": "Control Plane",
+        "x": 745,
+        "y": 55,
+        "responsibility": "Declarative infrastructure provisioning (Terraform), path-filtered Maven/Docker CI (GitHub Actions), secretless ESO sync (AWS SSM), and Wave -3..0 Argo CD reconciliation.",
+        "dependencies": ["api-gateway", "keycloak", "rds-postgres", "cloudfront-s3"],
+        "communication": "GitHub OIDC → AWS S3/CloudFront; GitHub Actions → Docker Hub + QuickMunch-GitOps; Argo CD watches GitOps main",
+        "dataOwnership": "Declarative infrastructure state (encrypted S3 backend) & Kustomize manifests",
+        "auth": "Scoped GitHub OIDC role, Docker Hub token, fine-grained GitOps PAT, zero SSH port 22 (SSM Session Manager)",
+        "reliability": "Immutable sha-<7char> container tags enable clean Git revert rollbacks",
+        "sourceFiles": [
+          { "label": "backend-ci.yml", "url": "https://github.com/sefaul-islam/QuickMunch/blob/main/.github/workflows/backend-ci.yml" },
+          { "label": "apps/overlays/prod/kustomization.yaml", "url": "https://github.com/sefaul-islam/QuickMunch-GitOps/blob/main/apps/overlays/prod/kustomization.yaml" }
+        ]
+      }
+    ]
+  }
+}

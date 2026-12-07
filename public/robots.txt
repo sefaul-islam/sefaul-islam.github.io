@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sefaul-islam.github.io/sitemap.xml

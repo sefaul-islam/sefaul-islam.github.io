@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "Muhammad Sefaul Islam",
+  "displayName": "Sefaul Islam",
+  "role": "Computer Science Undergraduate & Early-Career Backend / Systems Engineer",
+  "brandStatement": "Building software beyond the interface.",
+  "supportingStatement": "I build backend systems, explore distributed architectures, and automate the infrastructure that brings software to life.",
+  "education": {
+    "degree": "B.Sc. in Computer Science & Engineering",
+    "institution": "United International University (UIU)",
+    "location": "Dhaka, Bangladesh",
+    "expectedGraduation": "February 2027"
+  },
+  "focusAreas": [
+    "Backend Engineering",
+    "Software Architecture",
+    "Distributed Systems",
+    "Cloud Infrastructure",
+    "DevOps & GitOps",
+    "Applied AI Engineering"
+  ],
+  "philosophy": [
+    "Most software looks simple from the browser, yet its reliability is decided behind the interface — in transaction boundaries, failure handling, container boundaries, and reproducible infrastructure.",
+    "I learn by building complete systems end to end: writing Spring Boot and FastAPI services, wiring PostgreSQL migrations, Redis caches, RabbitMQ events, Terraform AWS modules, and Argo CD reconciliation loops, then studying where they break.",
+    "Consistency compounds — one commit, one bug fix, one systems problem understood deeply at a time."
+  ],
+  "currentInterests": [
+    "Distributed reliability patterns (transactional outbox, idempotency, backpressure, and failure recovery)",
+    "Declarative cloud infrastructure with Terraform, Kubernetes (k3s), External Secrets Operator, and GitOps",
+    "Numerical fidelity and hallucination analysis in small language models on financial documents (UIU final-year thesis)",
+    "Real-time 3D web engineering and performance-aware software design"
+  ],
+  "links": {
+    "github": "https://github.com/sefaul-islam",
+    "linkedin": "https://www.linkedin.com/in/sefaulislam1/",
+    "leetcode": "https://leetcode.com/u/Sefaul-Islam/",
+    "email": "sefaulislam.off@gmail.com"
+  },
+  "profilePhoto": {
+    "available": true,
+    "url": "/photographs/profile.webp",
+    "fallbackUrl": "/photographs/profile.jpg",
+    "alt": "Portrait of Muhammad Sefaul Islam",
+    "placeholderLabel": "Owner portrait supplied (public/photographs/profile.webp)"
+  }
+}
